@@ -1,0 +1,42 @@
+name: 提交新城市官方公积金上限
+description: 帮助扩充全国各城市当年官方住房公积金缴存基数上限（需附官网公告链接）
+title: "[City Cap] "
+labels: ["enhancement", "city-policy"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢共建！为保证数据权威性，本项目**仅收录各地住房公积金管理中心官网正式发布的年度上限**。
+  - type: input
+    id: city
+    attributes:
+      label: 城市名称
+      placeholder: 例如：杭州 / 深圳 / 成都 / 南京
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: 适用政策年度
+      placeholder: 例如：2026（2026年7月1日—2027年6月30日）
+    validations:
+      required: true
+  - type: input
+    id: cap
+    attributes:
+      label: 官方月缴存基数上限（元）
+      placeholder: 例如：39530
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: 市公积金中心官网公告原文链接
+      placeholder: https://...（必须为政府/公积金中心官网）
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充说明（如缴存比例上限或特殊口径）
+      placeholder: 例如：单位与个人最高缴存比例均为 12%

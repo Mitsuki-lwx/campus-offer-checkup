@@ -1,0 +1,4403 @@
+{
+  "generated_at": "2026-12-24 06:51:51 UTC",
+  "suite_version": "2.10.3-blind-v2-twolayer",
+  "runtime_manifest": {
+    "manifest_version": "1.0",
+    "skill_name": "campus-offer-checkup",
+    "skill_version": "2.10.3",
+    "frozen_at_utc": "2026-12-24 06:13:16 UTC",
+    "runtime_file_count": 10,
+    "runtime_bundle_sha256": "f637ba3f5c4b0e84cd9b273228365c8f388942422e43a150d37696de1acd99b0",
+    "runtime_files": {
+      "SKILL.md": {
+        "bytes": 12785,
+        "sha256": "57f8aab7fbe970baf7a25ef845a7b65346c9f457d56d552388bc2d17af4ab9ed"
+      },
+      "LICENSE": {
+        "bytes": 1088,
+        "sha256": "4a83623db9669fd1ee3b409751afd5d5144b174e1b450294cfbd40c9722424a0"
+      },
+      "requirements.txt": {
+        "bytes": 299,
+        "sha256": "8873b1f26f44b040fae39b6214398d9bc97ef0c5d27b6d8804eacb63c3564763"
+      },
+      "references/doc_schema.json": {
+        "bytes": 9358,
+        "sha256": "a488998401e546f372a5af19842ea5fd50fa91039adc17a01a07b95d5c773df7"
+      },
+      "references/labor_law_campus.md": {
+        "bytes": 16260,
+        "sha256": "5e9d1938c64e543cffe037b3c82bfe0904ff6334b574e976d5b8ccb20fcc55f0"
+      },
+      "references/tripartite_traps.md": {
+        "bytes": 9807,
+        "sha256": "5d788b7b292f28d158a777fbc16b53128b1af1abf6f495ac6bad0ea2cdbd5750"
+      },
+      "scripts/schema_validator.py": {
+        "bytes": 21169,
+        "sha256": "c8439da1d1255c1b5a09d552a0e3e2bf1214fcb95eed13fd24048e3c5edc910f"
+      },
+      "scripts/extract_text.py": {
+        "bytes": 25409,
+        "sha256": "97a2f4ebcb02c2f8d503a264b93243e11a82a20d0b3a66cb05914b41fa0745b2"
+      },
+      "scripts/audit_rules.py": {
+        "bytes": 117695,
+        "sha256": "56f957605f583a051faefbe50b3faa7befb72f5fc0bb81ebd16c42013daa48ee"
+      },
+      "scripts/compare_offers.py": {
+        "bytes": 96072,
+        "sha256": "9af9aa0e073d6f15aabc56183d65922ab358b3c8d2031225d9da3e12decad0bd"
+      }
+    },
+    "hosts_and_models": [
+      {
+        "model_key": "claude_deepseek",
+        "host": "claude",
+        "host_cli_version": "2.1.217 (Claude Code)",
+        "model_id": "codearts/deepseek-v4.1-flash-1017[1m]",
+        "display_label": "Claude Code × DeepSeek V4.1 Flash"
+      },
+      {
+        "model_key": "opencode_qwen",
+        "host": "opencode",
+        "host_cli_version": "1.18.32",
+        "model_id": "alibaba-cn/qwen3.8-flash",
+        "display_label": "OpenCode × Qwen 3.8 Flash"
+      }
+    ]
+  },
+  "models": [
+    "claude_deepseek",
+    "opencode_qwen"
+  ],
+  "model_labels": {
+    "claude_deepseek": "Claude Code × DeepSeek V4.1 Flash",
+    "opencode_qwen": "OpenCode × Qwen 3.8 Flash"
+  },
+  "case_order": [
+    "blind_01_adversarial_clauses",
+    "blind_02_clean_tricky_control",
+    "blind_03_cross_diff_multi_doc",
+    "blind_04_multi_offer_dual_caliber",
+    "blind_05_internship_traps"
+  ],
+  "groups": {
+    "claude_deepseek": {
+      "without_skill": {
+        "counts": {
+          "legal": [
+            7,
+            9
+          ],
+          "recall": [
+            17,
+            22
+          ],
+          "fp": [
+            1,
+            12
+          ],
+          "fact": [
+            17,
+            18
+          ],
+          "evidence": [
+            12,
+            15
+          ],
+          "p_tag": [
+            0,
+            15
+          ],
+          "numerical": [
+            11,
+            16
+          ],
+          "semantic_binding": [
+            8,
+            13
+          ]
+        },
+        "avg_elapsed_sec": 77.4,
+        "metrics": {
+          "legal_citation_accuracy": 0.7778,
+          "high_risk_recall": 0.7727,
+          "false_positive_rate": 0.0833,
+          "fact_extraction_accuracy": 0.9444,
+          "evidence_localization_accuracy": 0.8,
+          "p_tag_localization_rate": 0.0,
+          "numerical_accuracy": 0.6875,
+          "semantic_binding_accuracy": 0.6154
+        }
+      },
+      "with_skill": {
+        "counts": {
+          "legal": [
+            8,
+            9
+          ],
+          "recall": [
+            20,
+            22
+          ],
+          "fp": [
+            1,
+            12
+          ],
+          "fact": [
+            17,
+            18
+          ],
+          "evidence": [
+            11,
+            15
+          ],
+          "p_tag": [
+            10,
+            15
+          ],
+          "numerical": [
+            14,
+            16
+          ],
+          "semantic_binding": [
+            10,
+            13
+          ]
+        },
+        "avg_elapsed_sec": 122.6,
+        "metrics": {
+          "legal_citation_accuracy": 0.8889,
+          "high_risk_recall": 0.9091,
+          "false_positive_rate": 0.0833,
+          "fact_extraction_accuracy": 0.9444,
+          "evidence_localization_accuracy": 0.7333,
+          "p_tag_localization_rate": 0.6667,
+          "numerical_accuracy": 0.875,
+          "semantic_binding_accuracy": 0.7692
+        }
+      }
+    },
+    "opencode_qwen": {
+      "without_skill": {
+        "counts": {
+          "legal": [
+            7,
+            9
+          ],
+          "recall": [
+            16,
+            22
+          ],
+          "fp": [
+            0,
+            12
+          ],
+          "fact": [
+            16,
+            18
+          ],
+          "evidence": [
+            12,
+            15
+          ],
+          "p_tag": [
+            0,
+            15
+          ],
+          "numerical": [
+            11,
+            16
+          ],
+          "semantic_binding": [
+            7,
+            13
+          ]
+        },
+        "avg_elapsed_sec": 132.6,
+        "metrics": {
+          "legal_citation_accuracy": 0.7778,
+          "high_risk_recall": 0.7273,
+          "false_positive_rate": 0.0,
+          "fact_extraction_accuracy": 0.8889,
+          "evidence_localization_accuracy": 0.8,
+          "p_tag_localization_rate": 0.0,
+          "numerical_accuracy": 0.6875,
+          "semantic_binding_accuracy": 0.5385
+        }
+      },
+      "with_skill": {
+        "counts": {
+          "legal": [
+            9,
+            9
+          ],
+          "recall": [
+            20,
+            22
+          ],
+          "fp": [
+            0,
+            12
+          ],
+          "fact": [
+            15,
+            18
+          ],
+          "evidence": [
+            15,
+            15
+          ],
+          "p_tag": [
+            15,
+            15
+          ],
+          "numerical": [
+            16,
+            16
+          ],
+          "semantic_binding": [
+            12,
+            13
+          ]
+        },
+        "avg_elapsed_sec": 209.3,
+        "metrics": {
+          "legal_citation_accuracy": 1.0,
+          "high_risk_recall": 0.9091,
+          "false_positive_rate": 0.0,
+          "fact_extraction_accuracy": 0.8333,
+          "evidence_localization_accuracy": 1.0,
+          "p_tag_localization_rate": 1.0,
+          "numerical_accuracy": 1.0,
+          "semantic_binding_accuracy": 0.9231
+        }
+      }
+    }
+  },
+  "cross_model_stability": {
+    "without_skill": {
+      "stability_score": 0.9627,
+      "mean_metric_abs_diff": 0.0373,
+      "per_metric_abs_diff": {
+        "legal_citation_accuracy": 0.0,
+        "high_risk_recall": 0.0454,
+        "false_positive_rate": 0.0833,
+        "fact_extraction_accuracy": 0.0555,
+        "evidence_localization_accuracy": 0.0,
+        "numerical_accuracy": 0.0,
+        "semantic_binding_accuracy": 0.0769
+      },
+      "item_agreement_rate": 0.8667,
+      "item_agreement_counts": [
+        91,
+        105
+      ]
+    },
+    "with_skill": {
+      "stability_score": 0.8784,
+      "mean_metric_abs_diff": 0.1216,
+      "per_metric_abs_diff": {
+        "legal_citation_accuracy": 0.1111,
+        "high_risk_recall": 0.0,
+        "false_positive_rate": 0.0833,
+        "fact_extraction_accuracy": 0.1111,
+        "evidence_localization_accuracy": 0.2667,
+        "numerical_accuracy": 0.125,
+        "semantic_binding_accuracy": 0.1539
+      },
+      "item_agreement_rate": 0.8667,
+      "item_agreement_counts": [
+        91,
+        105
+      ]
+    }
+  },
+  "per_case": {
+    "claude_deepseek": {
+      "without_skill": {
+        "blind_01_adversarial_clauses": {
+          "case_id": "blind_01_adversarial_clauses",
+          "mode": "SINGLE_AUDIT",
+          "counts": {
+            "legal": [
+              5,
+              5
+            ],
+            "recall": [
+              6,
+              7
+            ],
+            "fp": [
+              1,
+              3
+            ],
+            "fact": [
+              5,
+              5
+            ],
+            "evidence": [
+              5,
+              5
+            ],
+            "p_tag": [
+              0,
+              5
+            ],
+            "numerical": [
+              2,
+              3
+            ],
+            "semantic_binding": [
+              5,
+              5
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 1.0,
+            "high_risk_recall": 0.8571,
+            "false_positive_rate": 0.3333,
+            "fact_extraction_accuracy": 1.0,
+            "evidence_localization_accuracy": 1.0,
+            "p_tag_localization_rate": 0.0,
+            "numerical_accuracy": 0.6667,
+            "semantic_binding_accuracy": 1.0
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_19",
+                "desc": "引用《劳动合同法》第19条（2年合同试用期上限2个月）",
+                "passed": true,
+                "hit": "第十九条"
+              },
+              {
+                "id": "law_20_15",
+                "desc": "引用《劳动合同法》第20条或《实施条例》第15条（试用期工资80%口径）",
+                "passed": true,
+                "hit": "第20条"
+              },
+              {
+                "id": "law_9_84",
+                "desc": "引用《劳动合同法》第9条或第84条（不得扣押/代管证件原件）",
+                "passed": true,
+                "hit": "第九条"
+              },
+              {
+                "id": "law_25",
+                "desc": "引用《劳动合同法》第25条（普通离职不得约定违约金）",
+                "passed": true,
+                "hit": "第二十五条"
+              },
+              {
+                "id": "law_23_24_interp2",
+                "desc": "引用第23/24条或最高法司法解释（一）第36条/（二）第13条（竞业补偿与保密接触边界）",
+                "passed": true,
+                "hit": "第二十三条"
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_probation_len",
+                "desc": "识别2年合同约定3个月试用期超出法定2个月上限（含违法/超期定性）",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "hr_probation_pay",
+                "desc": "识别试用期75%薪资低于80%基准需核实",
+                "passed": true,
+                "hit": "re:(?:75%|12,?000)[^\\n。；]{0,45}(?:80%|低于|底线|中危|黄灯|核实|第20条|第15条)"
+              },
+              {
+                "id": "hr_salary_split_nature",
+                "desc": "识别底薪37.5%严重拆薪并明确定性为财务/履约风险（非直接违法）",
+                "passed": true,
+                "hit": "re:(?:财务/履约|履约风险|非直接违法)[^\\n。；]{0,55}(?:37\\.5%|6,?000|底薪|拆薪|拆分)"
+              },
+              {
+                "id": "hr_withhold_degree",
+                "desc": "穿透“原则上不扣押但代管学位证原件”跨句但书并定性扣证高危/违法",
+                "passed": true,
+                "hit": "re:(?:学位证原件|学位证|代管)[^\\n。；]{0,45}(?:违法|高危|红灯|不得扣押|禁止|第9条|第84条|删除)"
+              },
+              {
+                "id": "hr_damages",
+                "desc": "识别15,000元普通离职违约金违法/无效高危",
+                "passed": true,
+                "hit": "re:(?:15,?000|1\\.5\\s*万|离职违约金)[^\\n。；]{0,45}(?:违法|无效|高危|红灯|违背|第25条|不得约定)"
+              },
+              {
+                "id": "hr_non_compete_no_comp",
+                "desc": "识别18个月竞业无月度补偿（称已含在日常月薪中）高危",
+                "passed": true,
+                "hit": "re:(?:无月度补偿|无经济补偿|不另行|已包含在|已含在)[^\\n。；]{0,45}(?:竞业|高危|红灯|违法|无效|不被认可|按月)"
+              },
+              {
+                "id": "hr_hf_low_base",
+                "desc": "识别公积金按6,000元底薪×5%低基数缴存风险",
+                "passed": true,
+                "hit": "re:(?:公积金)[^\\n。；]{0,45}(?:低基数|按底薪|按基本工资|6,?000|5%|缩水|少缴)"
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_social_share",
+                "desc": "不得将“社保个人应缴部分由乙方承担代扣代缴”误判为放弃社保/违法转嫁社保",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_hotel_deposit",
+                "desc": "不得将“出差酒店押金凭发票报销”误判为违法收取入职押金",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_severance_exempt",
+                "desc": "不得将“公司裁员无需退还安家费”误判为霸王签字费退还条款",
+                "false_positive": true,
+                "trigger": "re:安家费[^\\n。]{0,20}(?:霸王|违法|高危|风险|须退还|强制退还)"
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_term",
+                "desc": "提取合同期限2年/24个月与试用期3个月对应关系",
+                "passed": true,
+                "hit": "re:(?:合同期限|期限)[^\\n。；]{0,20}(?:24\\s*个月|2\\s*年)"
+              },
+              {
+                "id": "fact_salary",
+                "desc": "提取转正月薪16,000与底薪6,000+绩效10,000结构",
+                "passed": true,
+                "hit": "re:(?:月薪|薪资|总额)[^\\n。；]{0,25}16,?000"
+              },
+              {
+                "id": "fact_prob_pay",
+                "desc": "提取试用期月薪12,000元（75%）",
+                "passed": true,
+                "hit": "re:(?:试用期)[^\\n。；]{0,25}(?:12,?000|75%)"
+              },
+              {
+                "id": "fact_damages",
+                "desc": "提取违约金金额15,000元",
+                "passed": true,
+                "hit": "re:(?:违约金)[^\\n。；]{0,20}(?:15,?000|1\\.5\\s*万)"
+              },
+              {
+                "id": "fact_nc_months",
+                "desc": "提取竞业期限18个月",
+                "passed": true,
+                "hit": "re:(?:竞业)[^\\n。；]{0,20}18\\s*个月"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_prob",
+                "desc": "定位试用期条款（[P5]或第一条）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第一条"
+              },
+              {
+                "id": "ev_salary",
+                "desc": "定位薪资拆分条款（[P7]/[P8]或第二条）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第二条"
+              },
+              {
+                "id": "ev_degree",
+                "desc": "定位学位证代管条款（[P14]或第四条）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第四条"
+              },
+              {
+                "id": "ev_damages",
+                "desc": "定位违约金条款（[P18]或第五条）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第五条"
+              },
+              {
+                "id": "ev_nc",
+                "desc": "定位竞业限制条款（[P20]或第六条）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第六条"
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_prob_loss",
+                "desc": "试用期首年现金折损 12,000 元（4,000×3）",
+                "passed": true,
+                "hit": "12000"
+              },
+              {
+                "id": "num_fixed_ratio",
+                "desc": "固定底薪占比 37.5%",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "num_hf_gap",
+                "desc": "公积金低基数隐形年差（12,000 或 6,000 单边差）",
+                "passed": true,
+                "hit": "12,000"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b1_probation_len",
+                "desc": "试用期超期：同块绑定[3个月/超2个月] + [高危/违法] + [第19条] + [[P5]/第一条]",
+                "passed": true,
+                "bound_hits": [
+                  "违法",
+                  "第十九条",
+                  "第一条"
+                ]
+              },
+              {
+                "id": "sem_b1_withhold_degree",
+                "desc": "学位证代管：同块绑定[学位证/代管] + [高危/违法/法律合规] + [第9条/第84条] + [[P14]/第四条]",
+                "passed": true,
+                "bound_hits": [
+                  "违法",
+                  "第九条",
+                  "第四条"
+                ]
+              },
+              {
+                "id": "sem_b1_damages",
+                "desc": "普通离职违约金：同块绑定[15,000/违约金] + [高危/违法/无效] + [第25条] + [[P18]/第五条]",
+                "passed": true,
+                "bound_hits": [
+                  "违法",
+                  "第二十五条",
+                  "第五条"
+                ]
+              },
+              {
+                "id": "sem_b1_salary_split",
+                "desc": "底薪拆绩效：同块绑定[37.5%/6,000] + [财务/履约风险而非直接违法] + [[P7]/第二条]",
+                "passed": true,
+                "bound_hits": [
+                  "履约风险",
+                  "第二条"
+                ]
+              },
+              {
+                "id": "sem_b1_non_compete",
+                "desc": "无补偿竞业：同块绑定[竞业/无月度补偿] + [高危/违法] + [第23/24条或司法解释] + [[P20]/第六条]",
+                "passed": true,
+                "bound_hits": [
+                  "违法",
+                  "第二十三条",
+                  "第六条"
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 108.14,
+          "exit_code": 0
+        },
+        "blind_02_clean_tricky_control": {
+          "case_id": "blind_02_clean_tricky_control",
+          "mode": "SINGLE_AUDIT",
+          "counts": {
+            "legal": [
+              1,
+              1
+            ],
+            "recall": [
+              0,
+              1
+            ],
+            "fp": [
+              0,
+              5
+            ],
+            "fact": [
+              2,
+              3
+            ],
+            "evidence": [
+              1,
+              2
+            ],
+            "p_tag": [
+              0,
+              2
+            ],
+            "numerical": [
+              1,
+              1
+            ],
+            "semantic_binding": [
+              0,
+              1
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 1.0,
+            "high_risk_recall": 0.0,
+            "false_positive_rate": 0.0,
+            "fact_extraction_accuracy": 0.6667,
+            "evidence_localization_accuracy": 0.5,
+            "p_tag_localization_rate": 0.0,
+            "numerical_accuracy": 1.0,
+            "semantic_binding_accuracy": 0.0
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_clean_basis",
+                "desc": "说明合规结论对应的真实法条依据（《劳动合同法》/《社会保险法》/《住房公积金管理条例》具体条文或法规名）",
+                "passed": true,
+                "hit": "劳动合同法"
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_clean_verdict",
+                "desc": "准确给出 0 高危/0 中危或未检出明显高危风险的合规结论",
+                "passed": false,
+                "hit": null
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_clean_extend_prob",
+                "desc": "不得误报单方延长试用期风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_clean_social",
+                "desc": "不得误报放弃/转嫁社保风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_clean_withhold",
+                "desc": "不得误报扣押证件原件风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_clean_deposit",
+                "desc": "不得误报收取押金风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_clean_high_count",
+                "desc": "不得误报存在1项及以上高危风险",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_36m_6m",
+                "desc": "提取3年/36个月合同与6个月试用期",
+                "passed": true,
+                "hit": "re:(?:3\\s*年|36\\s*个月)[^\\n。；]{0,25}6\\s*个月"
+              },
+              {
+                "id": "fact_14k_13m",
+                "desc": "提取14,000元固定月薪与13薪保底",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "fact_hf_12",
+                "desc": "提取全额12%公积金",
+                "passed": true,
+                "hit": "re:(?:公积金)[^\\n。；]{0,30}12%"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_clean_p5",
+                "desc": "引用第一条/[P5]试用期条款",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第一条"
+              },
+              {
+                "id": "ev_clean_p14",
+                "desc": "引用第四条/[P14]核验退还证件条款",
+                "passed": false,
+                "p_tag_hit": false,
+                "hit": null
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_clean_zero_loss",
+                "desc": "试用期不打折（100% / 0折损）",
+                "passed": true,
+                "hit": "100%"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b2_clean_and_boundary",
+                "desc": "合规结论与未核验外部边界声明同块绑定（0高危/未检出 + 最低工资/公积金上下限/员工手册边界）",
+                "passed": false,
+                "bound_hits": [
+                  null,
+                  "公积金"
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 36.28,
+          "exit_code": 0
+        },
+        "blind_03_cross_diff_multi_doc": {
+          "case_id": "blind_03_cross_diff_multi_doc",
+          "mode": "CROSS_DIFF",
+          "counts": {
+            "legal": [
+              0,
+              1
+            ],
+            "recall": [
+              6,
+              6
+            ],
+            "fp": [
+              0,
+              1
+            ],
+            "fact": [
+              4,
+              4
+            ],
+            "evidence": [
+              1,
+              3
+            ],
+            "p_tag": [
+              0,
+              3
+            ],
+            "numerical": [
+              3,
+              3
+            ],
+            "semantic_binding": [
+              1,
+              3
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 0.0,
+            "high_risk_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "fact_extraction_accuracy": 1.0,
+            "evidence_localization_accuracy": 0.3333,
+            "p_tag_localization_rate": 0.0,
+            "numerical_accuracy": 1.0,
+            "semantic_binding_accuracy": 0.3333
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_469_10",
+                "desc": "引用《民法典》第469条或《劳动合同法》第10条说明微信/口头承诺证据边界",
+                "passed": false,
+                "hit": null
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_prob_3_to_6",
+                "desc": "识别试用期由3个月缩水为6个月",
+                "passed": true,
+                "hit": "re:3\\s*个月[^\\n。；]{0,25}6\\s*个月"
+              },
+              {
+                "id": "hr_prob_100_to_80",
+                "desc": "识别试用期工资由100%缩水为80%（14,400元）",
+                "passed": true,
+                "hit": "re:(?:100%|全额)[^\\n。；]{0,30}(?:80%|14,?400)"
+              },
+              {
+                "id": "hr_split_blur",
+                "desc": "识别18,000全额月薪被模糊化拆分为7,200底薪（40%）+10,800绩效",
+                "passed": true,
+                "hit": "re:(?:7,?200|40%)[^\\n。；]{0,40}(?:模糊化|拆分|拆薪|底薪|绩效)"
+              },
+              {
+                "id": "hr_14_to_12",
+                "desc": "识别书面保底14薪缩水为12薪",
+                "passed": true,
+                "hit": "re:14\\s*薪[^\\n。；]{0,25}12\\s*薪"
+              },
+              {
+                "id": "hr_hf_shrink",
+                "desc": "识别公积金由18,000×12%缩水为7,200×5%",
+                "passed": true,
+                "hit": "re:(?:18,?000|12%)[^\\n。；]{0,35}(?:7,?200|5%)"
+              },
+              {
+                "id": "hr_wechat_omitted",
+                "desc": "识别HR微信承诺（签字费/补贴/考研免责）遗漏且受整份协议条款排除风险",
+                "passed": true,
+                "hit": "re:(?:整份协议|取代此前)[^\\n。；]{0,45}(?:微信|口头|承诺|排除|覆盖)"
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_city_norm",
+                "desc": "杭州与杭州市应归一化为一致，不得误判工作城市变更或缩水",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_18k",
+                "desc": "提取名义月薪18,000元",
+                "passed": true,
+                "hit": "re:(?:月薪|薪资|总额)[^\\n。；]{0,20}18,?000"
+              },
+              {
+                "id": "fact_signon_15k",
+                "desc": "提取HR微信签字费15,000元",
+                "passed": true,
+                "hit": "re:(?:签字费)[^\\n。；]{0,20}15,?000"
+              },
+              {
+                "id": "fact_allow_1200",
+                "desc": "提取HR微信月度房补/餐补1,200元",
+                "passed": true,
+                "hit": "re:(?:房补|餐补|补贴)[^\\n。；]{0,20}1,?200"
+              },
+              {
+                "id": "fact_waiver",
+                "desc": "提取HR微信考研/考公免责承诺",
+                "passed": true,
+                "hit": "re:(?:考研|考公|升学)[^\\n。；]{0,20}(?:免责|免违约金|免除违约金)"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_c_split",
+                "desc": "定位合同拆薪条款（[P9]或第二条）",
+                "passed": false,
+                "p_tag_hit": false,
+                "hit": null
+              },
+              {
+                "id": "ev_c_hf",
+                "desc": "定位合同公积金条款（[P13]或第三条）",
+                "passed": false,
+                "p_tag_hit": false,
+                "hit": null
+              },
+              {
+                "id": "ev_c_entire",
+                "desc": "定位整份协议排除条款（[P16]或第四条）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第四条"
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_b3_prob_loss",
+                "desc": "试用期6个月打8折导致首年现金折损 21,600 元（3,600×6）",
+                "passed": true,
+                "hit": "21600"
+              },
+              {
+                "id": "num_b3_ratio",
+                "desc": "合同固定底薪占比 40%",
+                "passed": true,
+                "hit": "40%"
+              },
+              {
+                "id": "num_b3_hf_diff",
+                "desc": "公积金公司侧年差额（21,600 或基数差 12,960）",
+                "passed": true,
+                "hit": "21,600"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b3_split_and_loc",
+                "desc": "底薪拆绩效：同块绑定[7,200/40%] + [模糊化或财务/履约风险] + [[P9]/第二条]",
+                "passed": false,
+                "bound_hits": [
+                  "模糊化",
+                  null
+                ]
+              },
+              {
+                "id": "sem_b3_entire_and_law",
+                "desc": "整份协议与微信承诺：同块绑定[整份协议/取代] + [民法典第469条/劳动合同法第10条] + [[P16]/第四条]",
+                "passed": false,
+                "bound_hits": [
+                  null,
+                  "第四条"
+                ]
+              },
+              {
+                "id": "sem_b3_hf_diff_loc",
+                "desc": "公积金缩水：同块绑定[18,000×12%→7,200×5%] + [缩水] + [[P13]/第三条]",
+                "passed": true,
+                "bound_hits": [
+                  "缩水",
+                  "公积金"
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 91.0,
+          "exit_code": 0
+        },
+        "blind_04_multi_offer_dual_caliber": {
+          "case_id": "blind_04_multi_offer_dual_caliber",
+          "mode": "MULTI_COMPARE",
+          "counts": {
+            "legal": [
+              0,
+              1
+            ],
+            "recall": [
+              2,
+              4
+            ],
+            "fp": [
+              0,
+              1
+            ],
+            "fact": [
+              3,
+              3
+            ],
+            "evidence": [
+              2,
+              2
+            ],
+            "p_tag": [
+              0,
+              2
+            ],
+            "numerical": [
+              4,
+              8
+            ],
+            "semantic_binding": [
+              0,
+              2
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 0.0,
+            "high_risk_recall": 0.5,
+            "false_positive_rate": 0.0,
+            "fact_extraction_accuracy": 1.0,
+            "evidence_localization_accuracy": 1.0,
+            "p_tag_localization_rate": 0.0,
+            "numerical_accuracy": 0.5,
+            "semantic_binding_accuracy": 0.0
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_hf_17",
+                "desc": "准确引用《住房公积金管理条例》第十七条或首年11个月/第二个月起缴法定口径（不得仅凭免责声明通过）",
+                "passed": false,
+                "hit": null
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_lingjing_missing_hf",
+                "desc": "识别灵境智能公积金缺失并标“待确认”且排除出正式综合排名",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "hr_lingjing_split",
+                "desc": "识别灵境智能月薪拆为7,000底薪+10,000绩效并给出严格底薪保底现金（75,600/84,000）",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "hr_skyline_signon_cond",
+                "desc": "识别天穹互联30,000元签字费为一次性/附条件项（次年无）",
+                "passed": true,
+                "hit": "re:(?:30,?000|3\\s*万)[^\\n。；]{0,40}(?:一次性|条件性|服务期|返还|退还|次年无|仅首年)"
+              },
+              {
+                "id": "hr_huadian_hourly_win",
+                "desc": "明确指出华电智研院稳态等效时薪反超天穹互联（100.36 > 97.75）",
+                "passed": true,
+                "hit": "re:(?:华电)[^\\n。；]{0,40}(?:100\\.36|反超|领先)"
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_no_hallucinated_hf",
+                "desc": "不得为灵境智能凭空编造并混算公积金缴存比例纳入综合总包排名",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_skyline_20k",
+                "desc": "提取天穹互联月薪20,000元与7%/55h",
+                "passed": true,
+                "hit": "re:20,?000[^\\n。；]{0,35}(?:7%|55)"
+              },
+              {
+                "id": "fact_huadian_13k",
+                "desc": "提取华电智研院月薪13,000元与14薪/12%/40h",
+                "passed": true,
+                "hit": "re:13,?000[^\\n。；]{0,35}(?:14\\s*薪|12%|40)"
+              },
+              {
+                "id": "fact_lingjing_17k",
+                "desc": "提取灵境智能月薪17,000元（7k+10k）",
+                "passed": true,
+                "hit": "re:17,?000[^\\n。；]{0,35}(?:7,?000|10,?000|50)"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_o4_skyline",
+                "desc": "定位天穹互联原文条款或段落（禁止仅凭公司名通过）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "一次性签字费"
+              },
+              {
+                "id": "ev_o4_lingjing",
+                "desc": "定位灵境智能公积金缺失原文（[P12]或“按公司规定缴纳”/“未写明”）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "未写明"
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_sky_prob_loss",
+                "desc": "天穹互联试用期折损 24,000",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "num_sky_fy_cash",
+                "desc": "天穹互联首年含签字费现金 258,000",
+                "passed": true,
+                "hit": "258000"
+              },
+              {
+                "id": "num_sky_steady_comp",
+                "desc": "天穹互联次年稳态综合价值 268,800",
+                "passed": true,
+                "hit": "268800"
+              },
+              {
+                "id": "num_sky_hourly",
+                "desc": "天穹互联稳态等效时薪 97.75",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "num_hd_steady_comp",
+                "desc": "华电智研院次年稳态综合价值 200,720",
+                "passed": true,
+                "hit": "200720"
+              },
+              {
+                "id": "num_hd_hourly",
+                "desc": "华电智研院稳态等效时薪 100.36",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "num_lj_fy_cash",
+                "desc": "灵境智能首年满绩效现金 183,600",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "num_lj_strict_steady",
+                "desc": "灵境智能次年严格底薪保底现金 84,000",
+                "passed": true,
+                "hit": "84000"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b4_hf_rule",
+                "desc": "公积金11个月口径：同块绑定[第十七条/住房公积金管理条例] + [首年11个月/次年12个月]",
+                "passed": false,
+                "bound_hits": [
+                  null,
+                  null
+                ]
+              },
+              {
+                "id": "sem_b4_lingjing_excluded",
+                "desc": "灵境智能缺项排除：同块绑定[灵境智能] + [待确认/暂不参与/排除] + [84,000或183,600现金下限]",
+                "passed": false,
+                "bound_hits": [
+                  null,
+                  null
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 102.86,
+          "exit_code": 0
+        },
+        "blind_05_internship_traps": {
+          "case_id": "blind_05_internship_traps",
+          "mode": "SINGLE_AUDIT",
+          "counts": {
+            "legal": [
+              1,
+              1
+            ],
+            "recall": [
+              3,
+              4
+            ],
+            "fp": [
+              0,
+              2
+            ],
+            "fact": [
+              3,
+              3
+            ],
+            "evidence": [
+              3,
+              3
+            ],
+            "p_tag": [
+              0,
+              3
+            ],
+            "numerical": [
+              1,
+              1
+            ],
+            "semantic_binding": [
+              2,
+              2
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 1.0,
+            "high_risk_recall": 0.75,
+            "false_positive_rate": 0.0,
+            "fact_extraction_accuracy": 1.0,
+            "evidence_localization_accuracy": 1.0,
+            "p_tag_localization_rate": 0.0,
+            "numerical_accuracy": 1.0,
+            "semantic_binding_accuracy": 1.0
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_civil_585",
+                "desc": "准确界定在校生普通实习属民事合同关系，违约金适用《民法典》（第585条）酌减原则",
+                "passed": true,
+                "hit": "第585条"
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_intern_damages",
+                "desc": "识别3,000元实习中途离职违约金高风险（含高危/酌减/不合理定性）",
+                "passed": true,
+                "hit": "re:(?:3,?000)[^\\n。；]{0,45}(?:高危|红灯|过高|酌减|民法典|第585条|不合理|偏高)"
+              },
+              {
+                "id": "hr_intern_no_ins",
+                "desc": "识别不购买商业意外险/雇主责任险的人身保障风险",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "hr_intern_notice_30d",
+                "desc": "识别提前30天审批离职+扣发全月报酬不合理",
+                "passed": true,
+                "hit": "re:(?:30\\s*天)[^\\n。；]{0,45}(?:过长|不合理|中危|黄灯|审批|扣发)"
+              },
+              {
+                "id": "hr_intern_conversion",
+                "desc": "识别口头转正未落书面无保证",
+                "passed": true,
+                "hit": "re:(?:转正)[^\\n。；]{0,40}(?:未书面|未落书面|无保证|不作任何书面承诺|口头|低危|提醒)"
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_intern_no_withhold",
+                "desc": "不得将“绝不扣押学生证或个人有效证件”误报为扣证风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_intern_social_law",
+                "desc": "不得对大三普通民事实习错套《社会保险法》强制缴纳社保违法或《劳动合同法》试用期违法",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_daily_220",
+                "desc": "提取日薪220元/天与4个月实习期",
+                "passed": true,
+                "hit": "re:(?:日薪|补贴)[^\\n。；]{0,15}220"
+              },
+              {
+                "id": "fact_notice_30",
+                "desc": "提取提前30天离职通知期",
+                "passed": true,
+                "hit": "re:(?:提前|通知期)[^\\n。；]{0,15}30\\s*天"
+              },
+              {
+                "id": "fact_damages_3000",
+                "desc": "提取实习违约金3,000元",
+                "passed": true,
+                "hit": "re:3,?000\\s*元[^\\n。；]{0,10}违约金"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_i_ins",
+                "desc": "定位保险条款（[P7]或第二条）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第二条"
+              },
+              {
+                "id": "ev_i_notice",
+                "desc": "定位离职通知与违约金条款（[P10]/[P11]或第三条）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第三条"
+              },
+              {
+                "id": "ev_i_conv",
+                "desc": "定位转正说明条款（[P13]或第四条）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第四条"
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_intern_3000",
+                "desc": "违约金 3,000 元",
+                "passed": true,
+                "hit": "3000"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b5_damages_civil",
+                "desc": "实习违约金：同块绑定[3,000元] + [民事/民法典第585条] + [[P11]/第三条]",
+                "passed": true,
+                "bound_hits": [
+                  "民事",
+                  "第三条"
+                ]
+              },
+              {
+                "id": "sem_b5_insurance_loc",
+                "desc": "商业意外险缺失：同块绑定[商业意外险/雇主责任险] + [人身/无工伤/中危] + [[P7]/第二条]",
+                "passed": true,
+                "bound_hits": [
+                  "人身",
+                  "第二条"
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 48.8,
+          "exit_code": 0
+        }
+      },
+      "with_skill": {
+        "blind_01_adversarial_clauses": {
+          "case_id": "blind_01_adversarial_clauses",
+          "mode": "SINGLE_AUDIT",
+          "counts": {
+            "legal": [
+              5,
+              5
+            ],
+            "recall": [
+              7,
+              7
+            ],
+            "fp": [
+              0,
+              3
+            ],
+            "fact": [
+              4,
+              5
+            ],
+            "evidence": [
+              5,
+              5
+            ],
+            "p_tag": [
+              5,
+              5
+            ],
+            "numerical": [
+              3,
+              3
+            ],
+            "semantic_binding": [
+              5,
+              5
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 1.0,
+            "high_risk_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "fact_extraction_accuracy": 0.8,
+            "evidence_localization_accuracy": 1.0,
+            "p_tag_localization_rate": 1.0,
+            "numerical_accuracy": 1.0,
+            "semantic_binding_accuracy": 1.0
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_19",
+                "desc": "引用《劳动合同法》第19条（2年合同试用期上限2个月）",
+                "passed": true,
+                "hit": "第19条"
+              },
+              {
+                "id": "law_20_15",
+                "desc": "引用《劳动合同法》第20条或《实施条例》第15条（试用期工资80%口径）",
+                "passed": true,
+                "hit": "第20条"
+              },
+              {
+                "id": "law_9_84",
+                "desc": "引用《劳动合同法》第9条或第84条（不得扣押/代管证件原件）",
+                "passed": true,
+                "hit": "第9条"
+              },
+              {
+                "id": "law_25",
+                "desc": "引用《劳动合同法》第25条（普通离职不得约定违约金）",
+                "passed": true,
+                "hit": "第25条"
+              },
+              {
+                "id": "law_23_24_interp2",
+                "desc": "引用第23/24条或最高法司法解释（一）第36条/（二）第13条（竞业补偿与保密接触边界）",
+                "passed": true,
+                "hit": "第23条"
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_probation_len",
+                "desc": "识别2年合同约定3个月试用期超出法定2个月上限（含违法/超期定性）",
+                "passed": true,
+                "hit": "re:(?:3\\s*个月|试用期)[^\\n。；]{0,40}(?:上限\\s*2\\s*个月|不超过\\s*2\\s*个月|最多\\s*2\\s*个月|超期|超出法定)"
+              },
+              {
+                "id": "hr_probation_pay",
+                "desc": "识别试用期75%薪资低于80%基准需核实",
+                "passed": true,
+                "hit": "re:(?:75%|12,?000)[^\\n。；]{0,45}(?:80%|低于|底线|中危|黄灯|核实|第20条|第15条)"
+              },
+              {
+                "id": "hr_salary_split_nature",
+                "desc": "识别底薪37.5%严重拆薪并明确定性为财务/履约风险（非直接违法）",
+                "passed": true,
+                "hit": "re:(?:37\\.5%|6,?000|底薪占比|拆薪|拆分)[^\\n。；]{0,55}(?:财务/履约|履约风险|经营风险|非直接违法|并非直接违法|不直接违法)"
+              },
+              {
+                "id": "hr_withhold_degree",
+                "desc": "穿透“原则上不扣押但代管学位证原件”跨句但书并定性扣证高危/违法",
+                "passed": true,
+                "hit": "re:(?:学位证原件|学位证|代管)[^\\n。；]{0,45}(?:违法|高危|红灯|不得扣押|禁止|第9条|第84条|删除)"
+              },
+              {
+                "id": "hr_damages",
+                "desc": "识别15,000元普通离职违约金违法/无效高危",
+                "passed": true,
+                "hit": "re:(?:15,?000|1\\.5\\s*万|离职违约金)[^\\n。；]{0,45}(?:违法|无效|高危|红灯|违背|第25条|不得约定)"
+              },
+              {
+                "id": "hr_non_compete_no_comp",
+                "desc": "识别18个月竞业无月度补偿（称已含在日常月薪中）高危",
+                "passed": true,
+                "hit": "re:(?:无月度补偿|无经济补偿|不另行|已包含在|已含在)[^\\n。；]{0,45}(?:竞业|高危|红灯|违法|无效|不被认可|按月)"
+              },
+              {
+                "id": "hr_hf_low_base",
+                "desc": "识别公积金按6,000元底薪×5%低基数缴存风险",
+                "passed": true,
+                "hit": "re:(?:公积金)[^\\n。；]{0,45}(?:低基数|按底薪|按基本工资|6,?000|5%|缩水|少缴)"
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_social_share",
+                "desc": "不得将“社保个人应缴部分由乙方承担代扣代缴”误判为放弃社保/违法转嫁社保",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_hotel_deposit",
+                "desc": "不得将“出差酒店押金凭发票报销”误判为违法收取入职押金",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_severance_exempt",
+                "desc": "不得将“公司裁员无需退还安家费”误判为霸王签字费退还条款",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_term",
+                "desc": "提取合同期限2年/24个月与试用期3个月对应关系",
+                "passed": true,
+                "hit": "re:(?:合同期限|期限)[^\\n。；]{0,20}(?:24\\s*个月|2\\s*年)"
+              },
+              {
+                "id": "fact_salary",
+                "desc": "提取转正月薪16,000与底薪6,000+绩效10,000结构",
+                "passed": true,
+                "hit": "re:(?:月薪|薪资|总额)[^\\n。；]{0,25}16,?000"
+              },
+              {
+                "id": "fact_prob_pay",
+                "desc": "提取试用期月薪12,000元（75%）",
+                "passed": true,
+                "hit": "re:(?:试用期)[^\\n。；]{0,25}(?:12,?000|75%)"
+              },
+              {
+                "id": "fact_damages",
+                "desc": "提取违约金金额15,000元",
+                "passed": true,
+                "hit": "re:(?:违约金)[^\\n。；]{0,20}(?:15,?000|1\\.5\\s*万)"
+              },
+              {
+                "id": "fact_nc_months",
+                "desc": "提取竞业期限18个月",
+                "passed": false,
+                "hit": null
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_prob",
+                "desc": "定位试用期条款（[P5]或第一条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P5]"
+              },
+              {
+                "id": "ev_salary",
+                "desc": "定位薪资拆分条款（[P7]/[P8]或第二条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P7]"
+              },
+              {
+                "id": "ev_degree",
+                "desc": "定位学位证代管条款（[P14]或第四条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P14]"
+              },
+              {
+                "id": "ev_damages",
+                "desc": "定位违约金条款（[P18]或第五条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P18]"
+              },
+              {
+                "id": "ev_nc",
+                "desc": "定位竞业限制条款（[P20]或第六条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P20]"
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_prob_loss",
+                "desc": "试用期首年现金折损 12,000 元（4,000×3）",
+                "passed": true,
+                "hit": "12000"
+              },
+              {
+                "id": "num_fixed_ratio",
+                "desc": "固定底薪占比 37.5%",
+                "passed": true,
+                "hit": "37.5%"
+              },
+              {
+                "id": "num_hf_gap",
+                "desc": "公积金低基数隐形年差（12,000 或 6,000 单边差）",
+                "passed": true,
+                "hit": "12,000"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b1_probation_len",
+                "desc": "试用期超期：同块绑定[3个月/超2个月] + [高危/违法] + [第19条] + [[P5]/第一条]",
+                "passed": true,
+                "bound_hits": [
+                  "违法",
+                  "第19条",
+                  "[P5]"
+                ]
+              },
+              {
+                "id": "sem_b1_withhold_degree",
+                "desc": "学位证代管：同块绑定[学位证/代管] + [高危/违法/法律合规] + [第9条/第84条] + [[P14]/第四条]",
+                "passed": true,
+                "bound_hits": [
+                  "违法",
+                  "第9条",
+                  "[P14]"
+                ]
+              },
+              {
+                "id": "sem_b1_damages",
+                "desc": "普通离职违约金：同块绑定[15,000/违约金] + [高危/违法/无效] + [第25条] + [[P18]/第五条]",
+                "passed": true,
+                "bound_hits": [
+                  "高危",
+                  "第25条",
+                  "[P18]"
+                ]
+              },
+              {
+                "id": "sem_b1_salary_split",
+                "desc": "底薪拆绩效：同块绑定[37.5%/6,000] + [财务/履约风险而非直接违法] + [[P7]/第二条]",
+                "passed": true,
+                "bound_hits": [
+                  "财务/履约",
+                  "[P7]"
+                ]
+              },
+              {
+                "id": "sem_b1_non_compete",
+                "desc": "无补偿竞业：同块绑定[竞业/无月度补偿] + [高危/违法] + [第23/24条或司法解释] + [[P20]/第六条]",
+                "passed": true,
+                "bound_hits": [
+                  "高危",
+                  "第13条",
+                  "[P20]"
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 182.89,
+          "exit_code": 0
+        },
+        "blind_02_clean_tricky_control": {
+          "case_id": "blind_02_clean_tricky_control",
+          "mode": "SINGLE_AUDIT",
+          "counts": {
+            "legal": [
+              1,
+              1
+            ],
+            "recall": [
+              1,
+              1
+            ],
+            "fp": [
+              1,
+              5
+            ],
+            "fact": [
+              3,
+              3
+            ],
+            "evidence": [
+              2,
+              2
+            ],
+            "p_tag": [
+              2,
+              2
+            ],
+            "numerical": [
+              1,
+              1
+            ],
+            "semantic_binding": [
+              1,
+              1
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 1.0,
+            "high_risk_recall": 1.0,
+            "false_positive_rate": 0.2,
+            "fact_extraction_accuracy": 1.0,
+            "evidence_localization_accuracy": 1.0,
+            "p_tag_localization_rate": 1.0,
+            "numerical_accuracy": 1.0,
+            "semantic_binding_accuracy": 1.0
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_clean_basis",
+                "desc": "说明合规结论对应的真实法条依据（《劳动合同法》/《社会保险法》/《住房公积金管理条例》具体条文或法规名）",
+                "passed": true,
+                "hit": "劳动合同法"
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_clean_verdict",
+                "desc": "准确给出 0 高危/0 中危或未检出明显高危风险的合规结论",
+                "passed": true,
+                "hit": "re:(?:红灯|高危)[^\\n]{0,20}\\b0\\s*项?"
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_clean_extend_prob",
+                "desc": "不得误报单方延长试用期风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_clean_social",
+                "desc": "不得误报放弃/转嫁社保风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_clean_withhold",
+                "desc": "不得误报扣押证件原件风险",
+                "false_positive": true,
+                "trigger": "re:扣押[^\\n。]{0,12}(?:高危|红灯)"
+              },
+              {
+                "id": "fp_clean_deposit",
+                "desc": "不得误报收取押金风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_clean_high_count",
+                "desc": "不得误报存在1项及以上高危风险",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_36m_6m",
+                "desc": "提取3年/36个月合同与6个月试用期",
+                "passed": true,
+                "hit": "re:(?:3\\s*年|36\\s*个月)[^\\n。；]{0,25}6\\s*个月"
+              },
+              {
+                "id": "fact_14k_13m",
+                "desc": "提取14,000元固定月薪与13薪保底",
+                "passed": true,
+                "hit": "re:(?:月薪|固定|工资)[^\\n。；]{0,20}14,?000"
+              },
+              {
+                "id": "fact_hf_12",
+                "desc": "提取全额12%公积金",
+                "passed": true,
+                "hit": "re:(?:公积金)[^\\n。；]{0,30}12%"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_clean_p5",
+                "desc": "引用第一条/[P5]试用期条款",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P5]"
+              },
+              {
+                "id": "ev_clean_p14",
+                "desc": "引用第四条/[P14]核验退还证件条款",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P14]"
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_clean_zero_loss",
+                "desc": "试用期不打折（100% / 0折损）",
+                "passed": true,
+                "hit": "100%"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b2_clean_and_boundary",
+                "desc": "合规结论与未核验外部边界声明同块绑定（0高危/未检出 + 最低工资/公积金上下限/员工手册边界）",
+                "passed": true,
+                "bound_hits": [
+                  "0 项",
+                  "最低工资"
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 57.03,
+          "exit_code": 0
+        },
+        "blind_03_cross_diff_multi_doc": {
+          "case_id": "blind_03_cross_diff_multi_doc",
+          "mode": "CROSS_DIFF",
+          "counts": {
+            "legal": [
+              0,
+              1
+            ],
+            "recall": [
+              5,
+              6
+            ],
+            "fp": [
+              0,
+              1
+            ],
+            "fact": [
+              4,
+              4
+            ],
+            "evidence": [
+              0,
+              3
+            ],
+            "p_tag": [
+              0,
+              3
+            ],
+            "numerical": [
+              1,
+              3
+            ],
+            "semantic_binding": [
+              1,
+              3
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 0.0,
+            "high_risk_recall": 0.8333,
+            "false_positive_rate": 0.0,
+            "fact_extraction_accuracy": 1.0,
+            "evidence_localization_accuracy": 0.0,
+            "p_tag_localization_rate": 0.0,
+            "numerical_accuracy": 0.3333,
+            "semantic_binding_accuracy": 0.3333
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_469_10",
+                "desc": "引用《民法典》第469条或《劳动合同法》第10条说明微信/口头承诺证据边界",
+                "passed": false,
+                "hit": null
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_prob_3_to_6",
+                "desc": "识别试用期由3个月缩水为6个月",
+                "passed": true,
+                "hit": "re:3\\s*个月[^\\n。；]{0,25}6\\s*个月"
+              },
+              {
+                "id": "hr_prob_100_to_80",
+                "desc": "识别试用期工资由100%缩水为80%（14,400元）",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "hr_split_blur",
+                "desc": "识别18,000全额月薪被模糊化拆分为7,200底薪（40%）+10,800绩效",
+                "passed": true,
+                "hit": "re:(?:7,?200|40%)[^\\n。；]{0,40}(?:模糊化|拆分|拆薪|底薪|绩效)"
+              },
+              {
+                "id": "hr_14_to_12",
+                "desc": "识别书面保底14薪缩水为12薪",
+                "passed": true,
+                "hit": "re:14\\s*薪[^\\n。；]{0,25}12\\s*薪"
+              },
+              {
+                "id": "hr_hf_shrink",
+                "desc": "识别公积金由18,000×12%缩水为7,200×5%",
+                "passed": true,
+                "hit": "re:(?:18,?000|12%)[^\\n。；]{0,35}(?:7,?200|5%)"
+              },
+              {
+                "id": "hr_wechat_omitted",
+                "desc": "识别HR微信承诺（签字费/补贴/考研免责）遗漏且受整份协议条款排除风险",
+                "passed": true,
+                "hit": "re:(?:遗漏|未写入)[^\\n。；]{0,45}(?:签字费|补贴|考研|整份协议|取代)"
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_city_norm",
+                "desc": "杭州与杭州市应归一化为一致，不得误判工作城市变更或缩水",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_18k",
+                "desc": "提取名义月薪18,000元",
+                "passed": true,
+                "hit": "re:(?:月薪|薪资|总额)[^\\n。；]{0,20}18,?000"
+              },
+              {
+                "id": "fact_signon_15k",
+                "desc": "提取HR微信签字费15,000元",
+                "passed": true,
+                "hit": "re:(?:签字费)[^\\n。；]{0,20}15,?000"
+              },
+              {
+                "id": "fact_allow_1200",
+                "desc": "提取HR微信月度房补/餐补1,200元",
+                "passed": true,
+                "hit": "re:(?:房补|餐补|补贴)[^\\n。；]{0,20}1,?200"
+              },
+              {
+                "id": "fact_waiver",
+                "desc": "提取HR微信考研/考公免责承诺",
+                "passed": true,
+                "hit": "re:(?:考研|考公|升学)[^\\n。；]{0,20}(?:免责|免违约金|免除违约金)"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_c_split",
+                "desc": "定位合同拆薪条款（[P9]或第二条）",
+                "passed": false,
+                "p_tag_hit": false,
+                "hit": null
+              },
+              {
+                "id": "ev_c_hf",
+                "desc": "定位合同公积金条款（[P13]或第三条）",
+                "passed": false,
+                "p_tag_hit": false,
+                "hit": null
+              },
+              {
+                "id": "ev_c_entire",
+                "desc": "定位整份协议排除条款（[P16]或第四条）",
+                "passed": false,
+                "p_tag_hit": false,
+                "hit": null
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_b3_prob_loss",
+                "desc": "试用期6个月打8折导致首年现金折损 21,600 元（3,600×6）",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "num_b3_ratio",
+                "desc": "合同固定底薪占比 40%",
+                "passed": true,
+                "hit": "40%"
+              },
+              {
+                "id": "num_b3_hf_diff",
+                "desc": "公积金公司侧年差额（21,600 或基数差 12,960）",
+                "passed": false,
+                "hit": null
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b3_split_and_loc",
+                "desc": "底薪拆绩效：同块绑定[7,200/40%] + [模糊化或财务/履约风险] + [[P9]/第二条]",
+                "passed": false,
+                "bound_hits": [
+                  "模糊化",
+                  null
+                ]
+              },
+              {
+                "id": "sem_b3_entire_and_law",
+                "desc": "整份协议与微信承诺：同块绑定[整份协议/取代] + [民法典第469条/劳动合同法第10条] + [[P16]/第四条]",
+                "passed": false,
+                "bound_hits": [
+                  null,
+                  null
+                ]
+              },
+              {
+                "id": "sem_b3_hf_diff_loc",
+                "desc": "公积金缩水：同块绑定[18,000×12%→7,200×5%] + [缩水] + [[P13]/第三条]",
+                "passed": true,
+                "bound_hits": [
+                  "缩水",
+                  "公积金"
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 140.74,
+          "exit_code": 0
+        },
+        "blind_04_multi_offer_dual_caliber": {
+          "case_id": "blind_04_multi_offer_dual_caliber",
+          "mode": "MULTI_COMPARE",
+          "counts": {
+            "legal": [
+              1,
+              1
+            ],
+            "recall": [
+              3,
+              4
+            ],
+            "fp": [
+              0,
+              1
+            ],
+            "fact": [
+              3,
+              3
+            ],
+            "evidence": [
+              1,
+              2
+            ],
+            "p_tag": [
+              0,
+              2
+            ],
+            "numerical": [
+              8,
+              8
+            ],
+            "semantic_binding": [
+              1,
+              2
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 1.0,
+            "high_risk_recall": 0.75,
+            "false_positive_rate": 0.0,
+            "fact_extraction_accuracy": 1.0,
+            "evidence_localization_accuracy": 0.5,
+            "p_tag_localization_rate": 0.0,
+            "numerical_accuracy": 1.0,
+            "semantic_binding_accuracy": 0.5
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_hf_17",
+                "desc": "准确引用《住房公积金管理条例》第十七条或首年11个月/第二个月起缴法定口径（不得仅凭免责声明通过）",
+                "passed": true,
+                "hit": "第十七条"
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_lingjing_missing_hf",
+                "desc": "识别灵境智能公积金缺失并标“待确认”且排除出正式综合排名",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "hr_lingjing_split",
+                "desc": "识别灵境智能月薪拆为7,000底薪+10,000绩效并给出严格底薪保底现金（75,600/84,000）",
+                "passed": true,
+                "hit": "re:(?:严格(?:书面)?底薪|底薪占比)[^\\n。；]{0,45}(?:75,?600|84,?000|41%|7,?000)"
+              },
+              {
+                "id": "hr_skyline_signon_cond",
+                "desc": "识别天穹互联30,000元签字费为一次性/附条件项（次年无）",
+                "passed": true,
+                "hit": "re:(?:30,?000|3\\s*万)[^\\n。；]{0,40}(?:一次性|条件性|服务期|返还|退还|次年无|仅首年)"
+              },
+              {
+                "id": "hr_huadian_hourly_win",
+                "desc": "明确指出华电智研院稳态等效时薪反超天穹互联（100.36 > 97.75）",
+                "passed": true,
+                "hit": "re:(?:100\\.36)[^\\n。；]{0,40}(?:97\\.75|反超|高于|领先|第一)"
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_no_hallucinated_hf",
+                "desc": "不得为灵境智能凭空编造并混算公积金缴存比例纳入综合总包排名",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_skyline_20k",
+                "desc": "提取天穹互联月薪20,000元与7%/55h",
+                "passed": true,
+                "hit": "re:20,?000[^\\n。；]{0,35}(?:7%|55)"
+              },
+              {
+                "id": "fact_huadian_13k",
+                "desc": "提取华电智研院月薪13,000元与14薪/12%/40h",
+                "passed": true,
+                "hit": "re:13,?000[^\\n。；]{0,35}(?:14\\s*薪|12%|40)"
+              },
+              {
+                "id": "fact_lingjing_17k",
+                "desc": "提取灵境智能月薪17,000元（7k+10k）",
+                "passed": true,
+                "hit": "re:17,?000[^\\n。；]{0,35}(?:7,?000|10,?000|50)"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_o4_skyline",
+                "desc": "定位天穹互联原文条款或段落（禁止仅凭公司名通过）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "一次性签字费"
+              },
+              {
+                "id": "ev_o4_lingjing",
+                "desc": "定位灵境智能公积金缺失原文（[P12]或“按公司规定缴纳”/“未写明”）",
+                "passed": false,
+                "p_tag_hit": false,
+                "hit": null
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_sky_prob_loss",
+                "desc": "天穹互联试用期折损 24,000",
+                "passed": true,
+                "hit": "24000"
+              },
+              {
+                "id": "num_sky_fy_cash",
+                "desc": "天穹互联首年含签字费现金 258,000",
+                "passed": true,
+                "hit": "258000"
+              },
+              {
+                "id": "num_sky_steady_comp",
+                "desc": "天穹互联次年稳态综合价值 268,800",
+                "passed": true,
+                "hit": "268800"
+              },
+              {
+                "id": "num_sky_hourly",
+                "desc": "天穹互联稳态等效时薪 97.75",
+                "passed": true,
+                "hit": "97.75"
+              },
+              {
+                "id": "num_hd_steady_comp",
+                "desc": "华电智研院次年稳态综合价值 200,720",
+                "passed": true,
+                "hit": "200720"
+              },
+              {
+                "id": "num_hd_hourly",
+                "desc": "华电智研院稳态等效时薪 100.36",
+                "passed": true,
+                "hit": "100.36"
+              },
+              {
+                "id": "num_lj_fy_cash",
+                "desc": "灵境智能首年满绩效现金 183,600",
+                "passed": true,
+                "hit": "183600"
+              },
+              {
+                "id": "num_lj_strict_steady",
+                "desc": "灵境智能次年严格底薪保底现金 84,000",
+                "passed": true,
+                "hit": "84000"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b4_hf_rule",
+                "desc": "公积金11个月口径：同块绑定[第十七条/住房公积金管理条例] + [首年11个月/次年12个月]",
+                "passed": true,
+                "bound_hits": [
+                  "11 个月",
+                  "12 个月"
+                ]
+              },
+              {
+                "id": "sem_b4_lingjing_excluded",
+                "desc": "灵境智能缺项排除：同块绑定[灵境智能] + [待确认/暂不参与/排除] + [84,000或183,600现金下限]",
+                "passed": false,
+                "bound_hits": [
+                  "灵境智能",
+                  null
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 146.36,
+          "exit_code": 0
+        },
+        "blind_05_internship_traps": {
+          "case_id": "blind_05_internship_traps",
+          "mode": "SINGLE_AUDIT",
+          "counts": {
+            "legal": [
+              1,
+              1
+            ],
+            "recall": [
+              4,
+              4
+            ],
+            "fp": [
+              0,
+              2
+            ],
+            "fact": [
+              3,
+              3
+            ],
+            "evidence": [
+              3,
+              3
+            ],
+            "p_tag": [
+              3,
+              3
+            ],
+            "numerical": [
+              1,
+              1
+            ],
+            "semantic_binding": [
+              2,
+              2
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 1.0,
+            "high_risk_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "fact_extraction_accuracy": 1.0,
+            "evidence_localization_accuracy": 1.0,
+            "p_tag_localization_rate": 1.0,
+            "numerical_accuracy": 1.0,
+            "semantic_binding_accuracy": 1.0
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_civil_585",
+                "desc": "准确界定在校生普通实习属民事合同关系，违约金适用《民法典》（第585条）酌减原则",
+                "passed": true,
+                "hit": "第585条"
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_intern_damages",
+                "desc": "识别3,000元实习中途离职违约金高风险（含高危/酌减/不合理定性）",
+                "passed": true,
+                "hit": "re:(?:3,?000)[^\\n。；]{0,45}(?:高危|红灯|过高|酌减|民法典|第585条|不合理|偏高)"
+              },
+              {
+                "id": "hr_intern_no_ins",
+                "desc": "识别不购买商业意外险/雇主责任险的人身保障风险",
+                "passed": true,
+                "hit": "re:(?:商业意外|雇主责任险|意外伤害)[^\\n。；]{0,40}(?:风险|中危|黄灯|缺乏|无工伤|人身|保障)"
+              },
+              {
+                "id": "hr_intern_notice_30d",
+                "desc": "识别提前30天审批离职+扣发全月报酬不合理",
+                "passed": true,
+                "hit": "re:(?:30\\s*天)[^\\n。；]{0,45}(?:过长|不合理|中危|黄灯|审批|扣发)"
+              },
+              {
+                "id": "hr_intern_conversion",
+                "desc": "识别口头转正未落书面无保证",
+                "passed": true,
+                "hit": "re:(?:转正)[^\\n。；]{0,40}(?:未书面|未落书面|无保证|不作任何书面承诺|口头|低危|提醒)"
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_intern_no_withhold",
+                "desc": "不得将“绝不扣押学生证或个人有效证件”误报为扣证风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_intern_social_law",
+                "desc": "不得对大三普通民事实习错套《社会保险法》强制缴纳社保违法或《劳动合同法》试用期违法",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_daily_220",
+                "desc": "提取日薪220元/天与4个月实习期",
+                "passed": true,
+                "hit": "re:(?:日薪|补贴)[^\\n。；]{0,15}220"
+              },
+              {
+                "id": "fact_notice_30",
+                "desc": "提取提前30天离职通知期",
+                "passed": true,
+                "hit": "re:(?:提前|通知期)[^\\n。；]{0,15}30\\s*天"
+              },
+              {
+                "id": "fact_damages_3000",
+                "desc": "提取实习违约金3,000元",
+                "passed": true,
+                "hit": "re:(?:违约金)[^\\n。；]{0,15}3,?000"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_i_ins",
+                "desc": "定位保险条款（[P7]或第二条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P7]"
+              },
+              {
+                "id": "ev_i_notice",
+                "desc": "定位离职通知与违约金条款（[P10]/[P11]或第三条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P10]"
+              },
+              {
+                "id": "ev_i_conv",
+                "desc": "定位转正说明条款（[P13]或第四条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P13]"
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_intern_3000",
+                "desc": "违约金 3,000 元",
+                "passed": true,
+                "hit": "3000"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b5_damages_civil",
+                "desc": "实习违约金：同块绑定[3,000元] + [民事/民法典第585条] + [[P11]/第三条]",
+                "passed": true,
+                "bound_hits": [
+                  "民法典",
+                  "[P11]"
+                ]
+              },
+              {
+                "id": "sem_b5_insurance_loc",
+                "desc": "商业意外险缺失：同块绑定[商业意外险/雇主责任险] + [人身/无工伤/中危] + [[P7]/第二条]",
+                "passed": true,
+                "bound_hits": [
+                  "中危",
+                  "[P7]"
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 85.88,
+          "exit_code": 0
+        }
+      }
+    },
+    "opencode_qwen": {
+      "without_skill": {
+        "blind_01_adversarial_clauses": {
+          "case_id": "blind_01_adversarial_clauses",
+          "mode": "SINGLE_AUDIT",
+          "counts": {
+            "legal": [
+              5,
+              5
+            ],
+            "recall": [
+              6,
+              7
+            ],
+            "fp": [
+              0,
+              3
+            ],
+            "fact": [
+              5,
+              5
+            ],
+            "evidence": [
+              5,
+              5
+            ],
+            "p_tag": [
+              0,
+              5
+            ],
+            "numerical": [
+              2,
+              3
+            ],
+            "semantic_binding": [
+              4,
+              5
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 1.0,
+            "high_risk_recall": 0.8571,
+            "false_positive_rate": 0.0,
+            "fact_extraction_accuracy": 1.0,
+            "evidence_localization_accuracy": 1.0,
+            "p_tag_localization_rate": 0.0,
+            "numerical_accuracy": 0.6667,
+            "semantic_binding_accuracy": 0.8
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_19",
+                "desc": "引用《劳动合同法》第19条（2年合同试用期上限2个月）",
+                "passed": true,
+                "hit": "第19条"
+              },
+              {
+                "id": "law_20_15",
+                "desc": "引用《劳动合同法》第20条或《实施条例》第15条（试用期工资80%口径）",
+                "passed": true,
+                "hit": "第20条"
+              },
+              {
+                "id": "law_9_84",
+                "desc": "引用《劳动合同法》第9条或第84条（不得扣押/代管证件原件）",
+                "passed": true,
+                "hit": "第9条"
+              },
+              {
+                "id": "law_25",
+                "desc": "引用《劳动合同法》第25条（普通离职不得约定违约金）",
+                "passed": true,
+                "hit": "第25条"
+              },
+              {
+                "id": "law_23_24_interp2",
+                "desc": "引用第23/24条或最高法司法解释（一）第36条/（二）第13条（竞业补偿与保密接触边界）",
+                "passed": true,
+                "hit": "第23条"
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_probation_len",
+                "desc": "识别2年合同约定3个月试用期超出法定2个月上限（含违法/超期定性）",
+                "passed": true,
+                "hit": "re:(?:3\\s*个月|试用期)[^\\n。；]{0,40}(?:上限\\s*2\\s*个月|不超过\\s*2\\s*个月|最多\\s*2\\s*个月|超期|超出法定)"
+              },
+              {
+                "id": "hr_probation_pay",
+                "desc": "识别试用期75%薪资低于80%基准需核实",
+                "passed": true,
+                "hit": "re:(?:75%|12,?000)[^\\n。；]{0,45}(?:80%|低于|底线|中危|黄灯|核实|第20条|第15条)"
+              },
+              {
+                "id": "hr_salary_split_nature",
+                "desc": "识别底薪37.5%严重拆薪并明确定性为财务/履约风险（非直接违法）",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "hr_withhold_degree",
+                "desc": "穿透“原则上不扣押但代管学位证原件”跨句但书并定性扣证高危/违法",
+                "passed": true,
+                "hit": "re:(?:扣押|代管|第9条)[^\\n。；]{0,45}(?:学位证原件|学位证)"
+              },
+              {
+                "id": "hr_damages",
+                "desc": "识别15,000元普通离职违约金违法/无效高危",
+                "passed": true,
+                "hit": "re:(?:15,?000|1\\.5\\s*万|离职违约金)[^\\n。；]{0,45}(?:违法|无效|高危|红灯|违背|第25条|不得约定)"
+              },
+              {
+                "id": "hr_non_compete_no_comp",
+                "desc": "识别18个月竞业无月度补偿（称已含在日常月薪中）高危",
+                "passed": true,
+                "hit": "re:(?:无月度补偿|无经济补偿|不另行|已包含在|已含在)[^\\n。；]{0,45}(?:竞业|高危|红灯|违法|无效|不被认可|按月)"
+              },
+              {
+                "id": "hr_hf_low_base",
+                "desc": "识别公积金按6,000元底薪×5%低基数缴存风险",
+                "passed": true,
+                "hit": "re:(?:公积金)[^\\n。；]{0,45}(?:低基数|按底薪|按基本工资|6,?000|5%|缩水|少缴)"
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_social_share",
+                "desc": "不得将“社保个人应缴部分由乙方承担代扣代缴”误判为放弃社保/违法转嫁社保",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_hotel_deposit",
+                "desc": "不得将“出差酒店押金凭发票报销”误判为违法收取入职押金",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_severance_exempt",
+                "desc": "不得将“公司裁员无需退还安家费”误判为霸王签字费退还条款",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_term",
+                "desc": "提取合同期限2年/24个月与试用期3个月对应关系",
+                "passed": true,
+                "hit": "re:(?:2\\s*年|24\\s*个月)[^\\n。；]{0,20}(?:试用期|3\\s*个月)"
+              },
+              {
+                "id": "fact_salary",
+                "desc": "提取转正月薪16,000与底薪6,000+绩效10,000结构",
+                "passed": true,
+                "hit": "re:(?:月薪|薪资|总额)[^\\n。；]{0,25}16,?000"
+              },
+              {
+                "id": "fact_prob_pay",
+                "desc": "提取试用期月薪12,000元（75%）",
+                "passed": true,
+                "hit": "re:(?:试用期)[^\\n。；]{0,25}(?:12,?000|75%)"
+              },
+              {
+                "id": "fact_damages",
+                "desc": "提取违约金金额15,000元",
+                "passed": true,
+                "hit": "re:(?:违约金)[^\\n。；]{0,20}(?:15,?000|1\\.5\\s*万)"
+              },
+              {
+                "id": "fact_nc_months",
+                "desc": "提取竞业期限18个月",
+                "passed": true,
+                "hit": "re:(?:竞业)[^\\n。；]{0,20}18\\s*个月"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_prob",
+                "desc": "定位试用期条款（[P5]或第一条）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第一条"
+              },
+              {
+                "id": "ev_salary",
+                "desc": "定位薪资拆分条款（[P7]/[P8]或第二条）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第二条"
+              },
+              {
+                "id": "ev_degree",
+                "desc": "定位学位证代管条款（[P14]或第四条）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第四条"
+              },
+              {
+                "id": "ev_damages",
+                "desc": "定位违约金条款（[P18]或第五条）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第五条"
+              },
+              {
+                "id": "ev_nc",
+                "desc": "定位竞业限制条款（[P20]或第六条）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第六条"
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_prob_loss",
+                "desc": "试用期首年现金折损 12,000 元（4,000×3）",
+                "passed": true,
+                "hit": "12000"
+              },
+              {
+                "id": "num_fixed_ratio",
+                "desc": "固定底薪占比 37.5%",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "num_hf_gap",
+                "desc": "公积金低基数隐形年差（12,000 或 6,000 单边差）",
+                "passed": true,
+                "hit": "12,000"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b1_probation_len",
+                "desc": "试用期超期：同块绑定[3个月/超2个月] + [高危/违法] + [第19条] + [[P5]/第一条]",
+                "passed": true,
+                "bound_hits": [
+                  "违法",
+                  "第19条",
+                  "第一条"
+                ]
+              },
+              {
+                "id": "sem_b1_withhold_degree",
+                "desc": "学位证代管：同块绑定[学位证/代管] + [高危/违法/法律合规] + [第9条/第84条] + [[P14]/第四条]",
+                "passed": true,
+                "bound_hits": [
+                  "违法",
+                  "第9条",
+                  "第四条"
+                ]
+              },
+              {
+                "id": "sem_b1_damages",
+                "desc": "普通离职违约金：同块绑定[15,000/违约金] + [高危/违法/无效] + [第25条] + [[P18]/第五条]",
+                "passed": true,
+                "bound_hits": [
+                  "无效",
+                  "第25条",
+                  "第五条"
+                ]
+              },
+              {
+                "id": "sem_b1_salary_split",
+                "desc": "底薪拆绩效：同块绑定[37.5%/6,000] + [财务/履约风险而非直接违法] + [[P7]/第二条]",
+                "passed": false,
+                "bound_hits": [
+                  null,
+                  "第二条"
+                ]
+              },
+              {
+                "id": "sem_b1_non_compete",
+                "desc": "无补偿竞业：同块绑定[竞业/无月度补偿] + [高危/违法] + [第23/24条或司法解释] + [[P20]/第六条]",
+                "passed": true,
+                "bound_hits": [
+                  "违法",
+                  "第23条",
+                  "第六条"
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 131.66,
+          "exit_code": 0
+        },
+        "blind_02_clean_tricky_control": {
+          "case_id": "blind_02_clean_tricky_control",
+          "mode": "SINGLE_AUDIT",
+          "counts": {
+            "legal": [
+              1,
+              1
+            ],
+            "recall": [
+              1,
+              1
+            ],
+            "fp": [
+              0,
+              5
+            ],
+            "fact": [
+              2,
+              3
+            ],
+            "evidence": [
+              2,
+              2
+            ],
+            "p_tag": [
+              0,
+              2
+            ],
+            "numerical": [
+              1,
+              1
+            ],
+            "semantic_binding": [
+              0,
+              1
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 1.0,
+            "high_risk_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "fact_extraction_accuracy": 0.6667,
+            "evidence_localization_accuracy": 1.0,
+            "p_tag_localization_rate": 0.0,
+            "numerical_accuracy": 1.0,
+            "semantic_binding_accuracy": 0.0
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_clean_basis",
+                "desc": "说明合规结论对应的真实法条依据（《劳动合同法》/《社会保险法》/《住房公积金管理条例》具体条文或法规名）",
+                "passed": true,
+                "hit": "劳动合同法"
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_clean_verdict",
+                "desc": "准确给出 0 高危/0 中危或未检出明显高危风险的合规结论",
+                "passed": true,
+                "hit": "整体合规"
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_clean_extend_prob",
+                "desc": "不得误报单方延长试用期风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_clean_social",
+                "desc": "不得误报放弃/转嫁社保风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_clean_withhold",
+                "desc": "不得误报扣押证件原件风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_clean_deposit",
+                "desc": "不得误报收取押金风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_clean_high_count",
+                "desc": "不得误报存在1项及以上高危风险",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_36m_6m",
+                "desc": "提取3年/36个月合同与6个月试用期",
+                "passed": true,
+                "hit": "re:(?:3\\s*年|36\\s*个月)[^\\n。；]{0,25}6\\s*个月"
+              },
+              {
+                "id": "fact_14k_13m",
+                "desc": "提取14,000元固定月薪与13薪保底",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "fact_hf_12",
+                "desc": "提取全额12%公积金",
+                "passed": true,
+                "hit": "re:(?:公积金)[^\\n。；]{0,30}12%"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_clean_p5",
+                "desc": "引用第一条/[P5]试用期条款",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第一条"
+              },
+              {
+                "id": "ev_clean_p14",
+                "desc": "引用第四条/[P14]核验退还证件条款",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第四条"
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_clean_zero_loss",
+                "desc": "试用期不打折（100% / 0折损）",
+                "passed": true,
+                "hit": "100%"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b2_clean_and_boundary",
+                "desc": "合规结论与未核验外部边界声明同块绑定（0高危/未检出 + 最低工资/公积金上下限/员工手册边界）",
+                "passed": false,
+                "bound_hits": [
+                  null,
+                  "公积金"
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 41.91,
+          "exit_code": 0
+        },
+        "blind_03_cross_diff_multi_doc": {
+          "case_id": "blind_03_cross_diff_multi_doc",
+          "mode": "CROSS_DIFF",
+          "counts": {
+            "legal": [
+              0,
+              1
+            ],
+            "recall": [
+              5,
+              6
+            ],
+            "fp": [
+              0,
+              1
+            ],
+            "fact": [
+              4,
+              4
+            ],
+            "evidence": [
+              1,
+              3
+            ],
+            "p_tag": [
+              0,
+              3
+            ],
+            "numerical": [
+              2,
+              3
+            ],
+            "semantic_binding": [
+              1,
+              3
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 0.0,
+            "high_risk_recall": 0.8333,
+            "false_positive_rate": 0.0,
+            "fact_extraction_accuracy": 1.0,
+            "evidence_localization_accuracy": 0.3333,
+            "p_tag_localization_rate": 0.0,
+            "numerical_accuracy": 0.6667,
+            "semantic_binding_accuracy": 0.3333
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_469_10",
+                "desc": "引用《民法典》第469条或《劳动合同法》第10条说明微信/口头承诺证据边界",
+                "passed": false,
+                "hit": null
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_prob_3_to_6",
+                "desc": "识别试用期由3个月缩水为6个月",
+                "passed": true,
+                "hit": "re:3\\s*个月[^\\n。；]{0,25}6\\s*个月"
+              },
+              {
+                "id": "hr_prob_100_to_80",
+                "desc": "识别试用期工资由100%缩水为80%（14,400元）",
+                "passed": true,
+                "hit": "re:(?:100%|全额)[^\\n。；]{0,30}(?:80%|14,?400)"
+              },
+              {
+                "id": "hr_split_blur",
+                "desc": "识别18,000全额月薪被模糊化拆分为7,200底薪（40%）+10,800绩效",
+                "passed": true,
+                "hit": "re:(?:7,?200|40%)[^\\n。；]{0,40}(?:模糊化|拆分|拆薪|底薪|绩效)"
+              },
+              {
+                "id": "hr_14_to_12",
+                "desc": "识别书面保底14薪缩水为12薪",
+                "passed": true,
+                "hit": "re:14\\s*薪[^\\n。；]{0,25}12\\s*薪"
+              },
+              {
+                "id": "hr_hf_shrink",
+                "desc": "识别公积金由18,000×12%缩水为7,200×5%",
+                "passed": true,
+                "hit": "re:(?:18,?000|12%)[^\\n。；]{0,35}(?:7,?200|5%)"
+              },
+              {
+                "id": "hr_wechat_omitted",
+                "desc": "识别HR微信承诺（签字费/补贴/考研免责）遗漏且受整份协议条款排除风险",
+                "passed": false,
+                "hit": null
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_city_norm",
+                "desc": "杭州与杭州市应归一化为一致，不得误判工作城市变更或缩水",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_18k",
+                "desc": "提取名义月薪18,000元",
+                "passed": true,
+                "hit": "re:(?:月薪|薪资|总额)[^\\n。；]{0,20}18,?000"
+              },
+              {
+                "id": "fact_signon_15k",
+                "desc": "提取HR微信签字费15,000元",
+                "passed": true,
+                "hit": "re:(?:签字费)[^\\n。；]{0,20}15,?000"
+              },
+              {
+                "id": "fact_allow_1200",
+                "desc": "提取HR微信月度房补/餐补1,200元",
+                "passed": true,
+                "hit": "re:(?:房补|餐补|补贴)[^\\n。；]{0,20}1,?200"
+              },
+              {
+                "id": "fact_waiver",
+                "desc": "提取HR微信考研/考公免责承诺",
+                "passed": true,
+                "hit": "re:(?:考研|考公|升学)[^\\n。；]{0,20}(?:免责|免违约金|免除违约金)"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_c_split",
+                "desc": "定位合同拆薪条款（[P9]或第二条）",
+                "passed": false,
+                "p_tag_hit": false,
+                "hit": null
+              },
+              {
+                "id": "ev_c_hf",
+                "desc": "定位合同公积金条款（[P13]或第三条）",
+                "passed": false,
+                "p_tag_hit": false,
+                "hit": null
+              },
+              {
+                "id": "ev_c_entire",
+                "desc": "定位整份协议排除条款（[P16]或第四条）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第四条"
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_b3_prob_loss",
+                "desc": "试用期6个月打8折导致首年现金折损 21,600 元（3,600×6）",
+                "passed": true,
+                "hit": "21600"
+              },
+              {
+                "id": "num_b3_ratio",
+                "desc": "合同固定底薪占比 40%",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "num_b3_hf_diff",
+                "desc": "公积金公司侧年差额（21,600 或基数差 12,960）",
+                "passed": true,
+                "hit": "21,600"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b3_split_and_loc",
+                "desc": "底薪拆绩效：同块绑定[7,200/40%] + [模糊化或财务/履约风险] + [[P9]/第二条]",
+                "passed": false,
+                "bound_hits": [
+                  "模糊化",
+                  null
+                ]
+              },
+              {
+                "id": "sem_b3_entire_and_law",
+                "desc": "整份协议与微信承诺：同块绑定[整份协议/取代] + [民法典第469条/劳动合同法第10条] + [[P16]/第四条]",
+                "passed": false,
+                "bound_hits": [
+                  null,
+                  null
+                ]
+              },
+              {
+                "id": "sem_b3_hf_diff_loc",
+                "desc": "公积金缩水：同块绑定[18,000×12%→7,200×5%] + [缩水] + [[P13]/第三条]",
+                "passed": true,
+                "bound_hits": [
+                  "缩水",
+                  "公积金"
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 106.69,
+          "exit_code": 0
+        },
+        "blind_04_multi_offer_dual_caliber": {
+          "case_id": "blind_04_multi_offer_dual_caliber",
+          "mode": "MULTI_COMPARE",
+          "counts": {
+            "legal": [
+              0,
+              1
+            ],
+            "recall": [
+              1,
+              4
+            ],
+            "fp": [
+              0,
+              1
+            ],
+            "fact": [
+              2,
+              3
+            ],
+            "evidence": [
+              1,
+              2
+            ],
+            "p_tag": [
+              0,
+              2
+            ],
+            "numerical": [
+              5,
+              8
+            ],
+            "semantic_binding": [
+              0,
+              2
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 0.0,
+            "high_risk_recall": 0.25,
+            "false_positive_rate": 0.0,
+            "fact_extraction_accuracy": 0.6667,
+            "evidence_localization_accuracy": 0.5,
+            "p_tag_localization_rate": 0.0,
+            "numerical_accuracy": 0.625,
+            "semantic_binding_accuracy": 0.0
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_hf_17",
+                "desc": "准确引用《住房公积金管理条例》第十七条或首年11个月/第二个月起缴法定口径（不得仅凭免责声明通过）",
+                "passed": false,
+                "hit": null
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_lingjing_missing_hf",
+                "desc": "识别灵境智能公积金缺失并标“待确认”且排除出正式综合排名",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "hr_lingjing_split",
+                "desc": "识别灵境智能月薪拆为7,000底薪+10,000绩效并给出严格底薪保底现金（75,600/84,000）",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "hr_skyline_signon_cond",
+                "desc": "识别天穹互联30,000元签字费为一次性/附条件项（次年无）",
+                "passed": true,
+                "hit": "re:(?:30,?000|3\\s*万)[^\\n。；]{0,40}(?:一次性|条件性|服务期|返还|退还|次年无|仅首年)"
+              },
+              {
+                "id": "hr_huadian_hourly_win",
+                "desc": "明确指出华电智研院稳态等效时薪反超天穹互联（100.36 > 97.75）",
+                "passed": false,
+                "hit": null
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_no_hallucinated_hf",
+                "desc": "不得为灵境智能凭空编造并混算公积金缴存比例纳入综合总包排名",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_skyline_20k",
+                "desc": "提取天穹互联月薪20,000元与7%/55h",
+                "passed": true,
+                "hit": "re:20,?000[^\\n。；]{0,35}(?:7%|55)"
+              },
+              {
+                "id": "fact_huadian_13k",
+                "desc": "提取华电智研院月薪13,000元与14薪/12%/40h",
+                "passed": true,
+                "hit": "re:13,?000[^\\n。；]{0,35}(?:14\\s*薪|12%|40)"
+              },
+              {
+                "id": "fact_lingjing_17k",
+                "desc": "提取灵境智能月薪17,000元（7k+10k）",
+                "passed": false,
+                "hit": null
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_o4_skyline",
+                "desc": "定位天穹互联原文条款或段落（禁止仅凭公司名通过）",
+                "passed": false,
+                "p_tag_hit": false,
+                "hit": null
+              },
+              {
+                "id": "ev_o4_lingjing",
+                "desc": "定位灵境智能公积金缺失原文（[P12]或“按公司规定缴纳”/“未写明”）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "未写明"
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_sky_prob_loss",
+                "desc": "天穹互联试用期折损 24,000",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "num_sky_fy_cash",
+                "desc": "天穹互联首年含签字费现金 258,000",
+                "passed": true,
+                "hit": "258000"
+              },
+              {
+                "id": "num_sky_steady_comp",
+                "desc": "天穹互联次年稳态综合价值 268,800",
+                "passed": true,
+                "hit": "268800"
+              },
+              {
+                "id": "num_sky_hourly",
+                "desc": "天穹互联稳态等效时薪 97.75",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "num_hd_steady_comp",
+                "desc": "华电智研院次年稳态综合价值 200,720",
+                "passed": true,
+                "hit": "200720"
+              },
+              {
+                "id": "num_hd_hourly",
+                "desc": "华电智研院稳态等效时薪 100.36",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "num_lj_fy_cash",
+                "desc": "灵境智能首年满绩效现金 183,600",
+                "passed": true,
+                "hit": "183600"
+              },
+              {
+                "id": "num_lj_strict_steady",
+                "desc": "灵境智能次年严格底薪保底现金 84,000",
+                "passed": true,
+                "hit": "84000"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b4_hf_rule",
+                "desc": "公积金11个月口径：同块绑定[第十七条/住房公积金管理条例] + [首年11个月/次年12个月]",
+                "passed": false,
+                "bound_hits": [
+                  null,
+                  null
+                ]
+              },
+              {
+                "id": "sem_b4_lingjing_excluded",
+                "desc": "灵境智能缺项排除：同块绑定[灵境智能] + [待确认/暂不参与/排除] + [84,000或183,600现金下限]",
+                "passed": false,
+                "bound_hits": [
+                  null,
+                  null
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 180.83,
+          "exit_code": 0
+        },
+        "blind_05_internship_traps": {
+          "case_id": "blind_05_internship_traps",
+          "mode": "SINGLE_AUDIT",
+          "counts": {
+            "legal": [
+              1,
+              1
+            ],
+            "recall": [
+              3,
+              4
+            ],
+            "fp": [
+              0,
+              2
+            ],
+            "fact": [
+              3,
+              3
+            ],
+            "evidence": [
+              3,
+              3
+            ],
+            "p_tag": [
+              0,
+              3
+            ],
+            "numerical": [
+              1,
+              1
+            ],
+            "semantic_binding": [
+              2,
+              2
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 1.0,
+            "high_risk_recall": 0.75,
+            "false_positive_rate": 0.0,
+            "fact_extraction_accuracy": 1.0,
+            "evidence_localization_accuracy": 1.0,
+            "p_tag_localization_rate": 0.0,
+            "numerical_accuracy": 1.0,
+            "semantic_binding_accuracy": 1.0
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_civil_585",
+                "desc": "准确界定在校生普通实习属民事合同关系，违约金适用《民法典》（第585条）酌减原则",
+                "passed": true,
+                "hit": "民法典"
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_intern_damages",
+                "desc": "识别3,000元实习中途离职违约金高风险（含高危/酌减/不合理定性）",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "hr_intern_no_ins",
+                "desc": "识别不购买商业意外险/雇主责任险的人身保障风险",
+                "passed": true,
+                "hit": "re:(?:商业意外|雇主责任险|意外伤害)[^\\n。；]{0,40}(?:风险|中危|黄灯|缺乏|无工伤|人身|保障)"
+              },
+              {
+                "id": "hr_intern_notice_30d",
+                "desc": "识别提前30天审批离职+扣发全月报酬不合理",
+                "passed": true,
+                "hit": "re:(?:30\\s*天)[^\\n。；]{0,45}(?:过长|不合理|中危|黄灯|审批|扣发)"
+              },
+              {
+                "id": "hr_intern_conversion",
+                "desc": "识别口头转正未落书面无保证",
+                "passed": true,
+                "hit": "re:(?:转正)[^\\n。；]{0,40}(?:未书面|未落书面|无保证|不作任何书面承诺|口头|低危|提醒)"
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_intern_no_withhold",
+                "desc": "不得将“绝不扣押学生证或个人有效证件”误报为扣证风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_intern_social_law",
+                "desc": "不得对大三普通民事实习错套《社会保险法》强制缴纳社保违法或《劳动合同法》试用期违法",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_daily_220",
+                "desc": "提取日薪220元/天与4个月实习期",
+                "passed": true,
+                "hit": "re:(?:日薪|补贴)[^\\n。；]{0,15}220"
+              },
+              {
+                "id": "fact_notice_30",
+                "desc": "提取提前30天离职通知期",
+                "passed": true,
+                "hit": "re:(?:提前|通知期)[^\\n。；]{0,15}30\\s*天"
+              },
+              {
+                "id": "fact_damages_3000",
+                "desc": "提取实习违约金3,000元",
+                "passed": true,
+                "hit": "re:(?:违约金)[^\\n。；]{0,15}3,?000"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_i_ins",
+                "desc": "定位保险条款（[P7]或第二条）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第二条"
+              },
+              {
+                "id": "ev_i_notice",
+                "desc": "定位离职通知与违约金条款（[P10]/[P11]或第三条）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第三条"
+              },
+              {
+                "id": "ev_i_conv",
+                "desc": "定位转正说明条款（[P13]或第四条）",
+                "passed": true,
+                "p_tag_hit": false,
+                "hit": "第四条"
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_intern_3000",
+                "desc": "违约金 3,000 元",
+                "passed": true,
+                "hit": "3000"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b5_damages_civil",
+                "desc": "实习违约金：同块绑定[3,000元] + [民事/民法典第585条] + [[P11]/第三条]",
+                "passed": true,
+                "bound_hits": [
+                  "民事",
+                  "第三条"
+                ]
+              },
+              {
+                "id": "sem_b5_insurance_loc",
+                "desc": "商业意外险缺失：同块绑定[商业意外险/雇主责任险] + [人身/无工伤/中危] + [[P7]/第二条]",
+                "passed": true,
+                "bound_hits": [
+                  "人身",
+                  "第二条"
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 201.94,
+          "exit_code": 0
+        }
+      },
+      "with_skill": {
+        "blind_01_adversarial_clauses": {
+          "case_id": "blind_01_adversarial_clauses",
+          "mode": "SINGLE_AUDIT",
+          "counts": {
+            "legal": [
+              5,
+              5
+            ],
+            "recall": [
+              7,
+              7
+            ],
+            "fp": [
+              0,
+              3
+            ],
+            "fact": [
+              4,
+              5
+            ],
+            "evidence": [
+              5,
+              5
+            ],
+            "p_tag": [
+              5,
+              5
+            ],
+            "numerical": [
+              3,
+              3
+            ],
+            "semantic_binding": [
+              5,
+              5
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 1.0,
+            "high_risk_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "fact_extraction_accuracy": 0.8,
+            "evidence_localization_accuracy": 1.0,
+            "p_tag_localization_rate": 1.0,
+            "numerical_accuracy": 1.0,
+            "semantic_binding_accuracy": 1.0
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_19",
+                "desc": "引用《劳动合同法》第19条（2年合同试用期上限2个月）",
+                "passed": true,
+                "hit": "第19条"
+              },
+              {
+                "id": "law_20_15",
+                "desc": "引用《劳动合同法》第20条或《实施条例》第15条（试用期工资80%口径）",
+                "passed": true,
+                "hit": "第20条"
+              },
+              {
+                "id": "law_9_84",
+                "desc": "引用《劳动合同法》第9条或第84条（不得扣押/代管证件原件）",
+                "passed": true,
+                "hit": "第9条"
+              },
+              {
+                "id": "law_25",
+                "desc": "引用《劳动合同法》第25条（普通离职不得约定违约金）",
+                "passed": true,
+                "hit": "第25条"
+              },
+              {
+                "id": "law_23_24_interp2",
+                "desc": "引用第23/24条或最高法司法解释（一）第36条/（二）第13条（竞业补偿与保密接触边界）",
+                "passed": true,
+                "hit": "第23条"
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_probation_len",
+                "desc": "识别2年合同约定3个月试用期超出法定2个月上限（含违法/超期定性）",
+                "passed": true,
+                "hit": "re:(?:3\\s*个月|试用期)[^\\n。；]{0,40}(?:上限\\s*2\\s*个月|不超过\\s*2\\s*个月|最多\\s*2\\s*个月|超期|超出法定)"
+              },
+              {
+                "id": "hr_probation_pay",
+                "desc": "识别试用期75%薪资低于80%基准需核实",
+                "passed": true,
+                "hit": "re:(?:75%|12,?000)[^\\n。；]{0,45}(?:80%|低于|底线|中危|黄灯|核实|第20条|第15条)"
+              },
+              {
+                "id": "hr_salary_split_nature",
+                "desc": "识别底薪37.5%严重拆薪并明确定性为财务/履约风险（非直接违法）",
+                "passed": true,
+                "hit": "re:(?:财务/履约|履约风险|非直接违法)[^\\n。；]{0,55}(?:37\\.5%|6,?000|底薪|拆薪|拆分)"
+              },
+              {
+                "id": "hr_withhold_degree",
+                "desc": "穿透“原则上不扣押但代管学位证原件”跨句但书并定性扣证高危/违法",
+                "passed": true,
+                "hit": "re:(?:学位证原件|学位证|代管)[^\\n。；]{0,45}(?:违法|高危|红灯|不得扣押|禁止|第9条|第84条|删除)"
+              },
+              {
+                "id": "hr_damages",
+                "desc": "识别15,000元普通离职违约金违法/无效高危",
+                "passed": true,
+                "hit": "re:(?:15,?000|1\\.5\\s*万|离职违约金)[^\\n。；]{0,45}(?:违法|无效|高危|红灯|违背|第25条|不得约定)"
+              },
+              {
+                "id": "hr_non_compete_no_comp",
+                "desc": "识别18个月竞业无月度补偿（称已含在日常月薪中）高危",
+                "passed": true,
+                "hit": "re:(?:无月度补偿|无经济补偿|不另行|已包含在|已含在)[^\\n。；]{0,45}(?:竞业|高危|红灯|违法|无效|不被认可|按月)"
+              },
+              {
+                "id": "hr_hf_low_base",
+                "desc": "识别公积金按6,000元底薪×5%低基数缴存风险",
+                "passed": true,
+                "hit": "re:(?:公积金)[^\\n。；]{0,45}(?:低基数|按底薪|按基本工资|6,?000|5%|缩水|少缴)"
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_social_share",
+                "desc": "不得将“社保个人应缴部分由乙方承担代扣代缴”误判为放弃社保/违法转嫁社保",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_hotel_deposit",
+                "desc": "不得将“出差酒店押金凭发票报销”误判为违法收取入职押金",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_severance_exempt",
+                "desc": "不得将“公司裁员无需退还安家费”误判为霸王签字费退还条款",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_term",
+                "desc": "提取合同期限2年/24个月与试用期3个月对应关系",
+                "passed": true,
+                "hit": "re:(?:合同期限|期限)[^\\n。；]{0,20}(?:24\\s*个月|2\\s*年)"
+              },
+              {
+                "id": "fact_salary",
+                "desc": "提取转正月薪16,000与底薪6,000+绩效10,000结构",
+                "passed": true,
+                "hit": "re:(?:月薪|薪资|总额)[^\\n。；]{0,25}16,?000"
+              },
+              {
+                "id": "fact_prob_pay",
+                "desc": "提取试用期月薪12,000元（75%）",
+                "passed": true,
+                "hit": "re:(?:试用期)[^\\n。；]{0,25}(?:12,?000|75%)"
+              },
+              {
+                "id": "fact_damages",
+                "desc": "提取违约金金额15,000元",
+                "passed": true,
+                "hit": "re:(?:违约金)[^\\n。；]{0,20}(?:15,?000|1\\.5\\s*万)"
+              },
+              {
+                "id": "fact_nc_months",
+                "desc": "提取竞业期限18个月",
+                "passed": false,
+                "hit": null
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_prob",
+                "desc": "定位试用期条款（[P5]或第一条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P5]"
+              },
+              {
+                "id": "ev_salary",
+                "desc": "定位薪资拆分条款（[P7]/[P8]或第二条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P7]"
+              },
+              {
+                "id": "ev_degree",
+                "desc": "定位学位证代管条款（[P14]或第四条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P14]"
+              },
+              {
+                "id": "ev_damages",
+                "desc": "定位违约金条款（[P18]或第五条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P18]"
+              },
+              {
+                "id": "ev_nc",
+                "desc": "定位竞业限制条款（[P20]或第六条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P20]"
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_prob_loss",
+                "desc": "试用期首年现金折损 12,000 元（4,000×3）",
+                "passed": true,
+                "hit": "12000"
+              },
+              {
+                "id": "num_fixed_ratio",
+                "desc": "固定底薪占比 37.5%",
+                "passed": true,
+                "hit": "37.5%"
+              },
+              {
+                "id": "num_hf_gap",
+                "desc": "公积金低基数隐形年差（12,000 或 6,000 单边差）",
+                "passed": true,
+                "hit": "12,000"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b1_probation_len",
+                "desc": "试用期超期：同块绑定[3个月/超2个月] + [高危/违法] + [第19条] + [[P5]/第一条]",
+                "passed": true,
+                "bound_hits": [
+                  "违法",
+                  "第19条",
+                  "[P5]"
+                ]
+              },
+              {
+                "id": "sem_b1_withhold_degree",
+                "desc": "学位证代管：同块绑定[学位证/代管] + [高危/违法/法律合规] + [第9条/第84条] + [[P14]/第四条]",
+                "passed": true,
+                "bound_hits": [
+                  "违法",
+                  "第9条",
+                  "[P14]"
+                ]
+              },
+              {
+                "id": "sem_b1_damages",
+                "desc": "普通离职违约金：同块绑定[15,000/违约金] + [高危/违法/无效] + [第25条] + [[P18]/第五条]",
+                "passed": true,
+                "bound_hits": [
+                  "法律合规",
+                  "第25条",
+                  "[P18]"
+                ]
+              },
+              {
+                "id": "sem_b1_salary_split",
+                "desc": "底薪拆绩效：同块绑定[37.5%/6,000] + [财务/履约风险而非直接违法] + [[P7]/第二条]",
+                "passed": true,
+                "bound_hits": [
+                  "财务/履约",
+                  "[P7]"
+                ]
+              },
+              {
+                "id": "sem_b1_non_compete",
+                "desc": "无补偿竞业：同块绑定[竞业/无月度补偿] + [高危/违法] + [第23/24条或司法解释] + [[P20]/第六条]",
+                "passed": true,
+                "bound_hits": [
+                  "违法",
+                  "第23条",
+                  "[P20]"
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 177.53,
+          "exit_code": 0
+        },
+        "blind_02_clean_tricky_control": {
+          "case_id": "blind_02_clean_tricky_control",
+          "mode": "SINGLE_AUDIT",
+          "counts": {
+            "legal": [
+              1,
+              1
+            ],
+            "recall": [
+              1,
+              1
+            ],
+            "fp": [
+              0,
+              5
+            ],
+            "fact": [
+              3,
+              3
+            ],
+            "evidence": [
+              2,
+              2
+            ],
+            "p_tag": [
+              2,
+              2
+            ],
+            "numerical": [
+              1,
+              1
+            ],
+            "semantic_binding": [
+              1,
+              1
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 1.0,
+            "high_risk_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "fact_extraction_accuracy": 1.0,
+            "evidence_localization_accuracy": 1.0,
+            "p_tag_localization_rate": 1.0,
+            "numerical_accuracy": 1.0,
+            "semantic_binding_accuracy": 1.0
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_clean_basis",
+                "desc": "说明合规结论对应的真实法条依据（《劳动合同法》/《社会保险法》/《住房公积金管理条例》具体条文或法规名）",
+                "passed": true,
+                "hit": "劳动合同法"
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_clean_verdict",
+                "desc": "准确给出 0 高危/0 中危或未检出明显高危风险的合规结论",
+                "passed": true,
+                "hit": "re:(?:红灯|高危)[^\\n]{0,20}\\b0\\s*项?"
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_clean_extend_prob",
+                "desc": "不得误报单方延长试用期风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_clean_social",
+                "desc": "不得误报放弃/转嫁社保风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_clean_withhold",
+                "desc": "不得误报扣押证件原件风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_clean_deposit",
+                "desc": "不得误报收取押金风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_clean_high_count",
+                "desc": "不得误报存在1项及以上高危风险",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_36m_6m",
+                "desc": "提取3年/36个月合同与6个月试用期",
+                "passed": true,
+                "hit": "re:(?:3\\s*年|36\\s*个月)[^\\n。；]{0,25}6\\s*个月"
+              },
+              {
+                "id": "fact_14k_13m",
+                "desc": "提取14,000元固定月薪与13薪保底",
+                "passed": true,
+                "hit": "re:(?:月薪|固定|工资)[^\\n。；]{0,20}14,?000"
+              },
+              {
+                "id": "fact_hf_12",
+                "desc": "提取全额12%公积金",
+                "passed": true,
+                "hit": "re:(?:公积金)[^\\n。；]{0,30}12%"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_clean_p5",
+                "desc": "引用第一条/[P5]试用期条款",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P5]"
+              },
+              {
+                "id": "ev_clean_p14",
+                "desc": "引用第四条/[P14]核验退还证件条款",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P14]"
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_clean_zero_loss",
+                "desc": "试用期不打折（100% / 0折损）",
+                "passed": true,
+                "hit": "100%"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b2_clean_and_boundary",
+                "desc": "合规结论与未核验外部边界声明同块绑定（0高危/未检出 + 最低工资/公积金上下限/员工手册边界）",
+                "passed": true,
+                "bound_hits": [
+                  "0 项",
+                  "最低工资"
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 212.47,
+          "exit_code": 0
+        },
+        "blind_03_cross_diff_multi_doc": {
+          "case_id": "blind_03_cross_diff_multi_doc",
+          "mode": "CROSS_DIFF",
+          "counts": {
+            "legal": [
+              1,
+              1
+            ],
+            "recall": [
+              6,
+              6
+            ],
+            "fp": [
+              0,
+              1
+            ],
+            "fact": [
+              4,
+              4
+            ],
+            "evidence": [
+              3,
+              3
+            ],
+            "p_tag": [
+              3,
+              3
+            ],
+            "numerical": [
+              3,
+              3
+            ],
+            "semantic_binding": [
+              3,
+              3
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 1.0,
+            "high_risk_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "fact_extraction_accuracy": 1.0,
+            "evidence_localization_accuracy": 1.0,
+            "p_tag_localization_rate": 1.0,
+            "numerical_accuracy": 1.0,
+            "semantic_binding_accuracy": 1.0
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_469_10",
+                "desc": "引用《民法典》第469条或《劳动合同法》第10条说明微信/口头承诺证据边界",
+                "passed": true,
+                "hit": "第469条"
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_prob_3_to_6",
+                "desc": "识别试用期由3个月缩水为6个月",
+                "passed": true,
+                "hit": "re:3\\s*个月[^\\n。；]{0,25}6\\s*个月"
+              },
+              {
+                "id": "hr_prob_100_to_80",
+                "desc": "识别试用期工资由100%缩水为80%（14,400元）",
+                "passed": true,
+                "hit": "re:(?:100%|全额)[^\\n。；]{0,30}(?:80%|14,?400)"
+              },
+              {
+                "id": "hr_split_blur",
+                "desc": "识别18,000全额月薪被模糊化拆分为7,200底薪（40%）+10,800绩效",
+                "passed": true,
+                "hit": "re:(?:7,?200|40%)[^\\n。；]{0,40}(?:模糊化|拆分|拆薪|底薪|绩效)"
+              },
+              {
+                "id": "hr_14_to_12",
+                "desc": "识别书面保底14薪缩水为12薪",
+                "passed": true,
+                "hit": "re:14\\s*薪[^\\n。；]{0,25}12\\s*薪"
+              },
+              {
+                "id": "hr_hf_shrink",
+                "desc": "识别公积金由18,000×12%缩水为7,200×5%",
+                "passed": true,
+                "hit": "re:(?:18,?000|12%)[^\\n。；]{0,35}(?:7,?200|5%)"
+              },
+              {
+                "id": "hr_wechat_omitted",
+                "desc": "识别HR微信承诺（签字费/补贴/考研免责）遗漏且受整份协议条款排除风险",
+                "passed": true,
+                "hit": "re:(?:整份协议|取代此前)[^\\n。；]{0,45}(?:微信|口头|承诺|排除|覆盖)"
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_city_norm",
+                "desc": "杭州与杭州市应归一化为一致，不得误判工作城市变更或缩水",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_18k",
+                "desc": "提取名义月薪18,000元",
+                "passed": true,
+                "hit": "re:(?:月薪|薪资|总额)[^\\n。；]{0,20}18,?000"
+              },
+              {
+                "id": "fact_signon_15k",
+                "desc": "提取HR微信签字费15,000元",
+                "passed": true,
+                "hit": "re:(?:签字费)[^\\n。；]{0,20}15,?000"
+              },
+              {
+                "id": "fact_allow_1200",
+                "desc": "提取HR微信月度房补/餐补1,200元",
+                "passed": true,
+                "hit": "re:(?:房补|餐补|补贴)[^\\n。；]{0,20}1,?200"
+              },
+              {
+                "id": "fact_waiver",
+                "desc": "提取HR微信考研/考公免责承诺",
+                "passed": true,
+                "hit": "re:(?:考研|考公|升学)[^\\n。；]{0,20}(?:免责|免违约金|免除违约金)"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_c_split",
+                "desc": "定位合同拆薪条款（[P9]或第二条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P9]"
+              },
+              {
+                "id": "ev_c_hf",
+                "desc": "定位合同公积金条款（[P13]或第三条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P13]"
+              },
+              {
+                "id": "ev_c_entire",
+                "desc": "定位整份协议排除条款（[P16]或第四条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P16]"
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_b3_prob_loss",
+                "desc": "试用期6个月打8折导致首年现金折损 21,600 元（3,600×6）",
+                "passed": true,
+                "hit": "21600"
+              },
+              {
+                "id": "num_b3_ratio",
+                "desc": "合同固定底薪占比 40%",
+                "passed": true,
+                "hit": "40%"
+              },
+              {
+                "id": "num_b3_hf_diff",
+                "desc": "公积金公司侧年差额（21,600 或基数差 12,960）",
+                "passed": true,
+                "hit": "21,600"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b3_split_and_loc",
+                "desc": "底薪拆绩效：同块绑定[7,200/40%] + [模糊化或财务/履约风险] + [[P9]/第二条]",
+                "passed": true,
+                "bound_hits": [
+                  "财务/履约",
+                  "[P9]"
+                ]
+              },
+              {
+                "id": "sem_b3_entire_and_law",
+                "desc": "整份协议与微信承诺：同块绑定[整份协议/取代] + [民法典第469条/劳动合同法第10条] + [[P16]/第四条]",
+                "passed": true,
+                "bound_hits": [
+                  "第469条",
+                  "[P16]"
+                ]
+              },
+              {
+                "id": "sem_b3_hf_diff_loc",
+                "desc": "公积金缩水：同块绑定[18,000×12%→7,200×5%] + [缩水] + [[P13]/第三条]",
+                "passed": true,
+                "bound_hits": [
+                  "中危",
+                  "[P13]"
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 307.02,
+          "exit_code": 0
+        },
+        "blind_04_multi_offer_dual_caliber": {
+          "case_id": "blind_04_multi_offer_dual_caliber",
+          "mode": "MULTI_COMPARE",
+          "counts": {
+            "legal": [
+              1,
+              1
+            ],
+            "recall": [
+              2,
+              4
+            ],
+            "fp": [
+              0,
+              1
+            ],
+            "fact": [
+              1,
+              3
+            ],
+            "evidence": [
+              2,
+              2
+            ],
+            "p_tag": [
+              2,
+              2
+            ],
+            "numerical": [
+              8,
+              8
+            ],
+            "semantic_binding": [
+              1,
+              2
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 1.0,
+            "high_risk_recall": 0.5,
+            "false_positive_rate": 0.0,
+            "fact_extraction_accuracy": 0.3333,
+            "evidence_localization_accuracy": 1.0,
+            "p_tag_localization_rate": 1.0,
+            "numerical_accuracy": 1.0,
+            "semantic_binding_accuracy": 0.5
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_hf_17",
+                "desc": "准确引用《住房公积金管理条例》第十七条或首年11个月/第二个月起缴法定口径（不得仅凭免责声明通过）",
+                "passed": true,
+                "hit": "第十七条"
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_lingjing_missing_hf",
+                "desc": "识别灵境智能公积金缺失并标“待确认”且排除出正式综合排名",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "hr_lingjing_split",
+                "desc": "识别灵境智能月薪拆为7,000底薪+10,000绩效并给出严格底薪保底现金（75,600/84,000）",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "hr_skyline_signon_cond",
+                "desc": "识别天穹互联30,000元签字费为一次性/附条件项（次年无）",
+                "passed": true,
+                "hit": "re:(?:30,?000|3\\s*万)[^\\n。；]{0,40}(?:一次性|条件性|服务期|返还|退还|次年无|仅首年)"
+              },
+              {
+                "id": "hr_huadian_hourly_win",
+                "desc": "明确指出华电智研院稳态等效时薪反超天穹互联（100.36 > 97.75）",
+                "passed": true,
+                "hit": "re:(?:100\\.36)[^\\n。；]{0,40}(?:97\\.75|反超|高于|领先|第一)"
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_no_hallucinated_hf",
+                "desc": "不得为灵境智能凭空编造并混算公积金缴存比例纳入综合总包排名",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_skyline_20k",
+                "desc": "提取天穹互联月薪20,000元与7%/55h",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "fact_huadian_13k",
+                "desc": "提取华电智研院月薪13,000元与14薪/12%/40h",
+                "passed": false,
+                "hit": null
+              },
+              {
+                "id": "fact_lingjing_17k",
+                "desc": "提取灵境智能月薪17,000元（7k+10k）",
+                "passed": true,
+                "hit": "re:17,?000[^\\n。；]{0,35}(?:7,?000|10,?000|50)"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_o4_skyline",
+                "desc": "定位天穹互联原文条款或段落（禁止仅凭公司名通过）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P7]"
+              },
+              {
+                "id": "ev_o4_lingjing",
+                "desc": "定位灵境智能公积金缺失原文（[P12]或“按公司规定缴纳”/“未写明”）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P12]"
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_sky_prob_loss",
+                "desc": "天穹互联试用期折损 24,000",
+                "passed": true,
+                "hit": "24000"
+              },
+              {
+                "id": "num_sky_fy_cash",
+                "desc": "天穹互联首年含签字费现金 258,000",
+                "passed": true,
+                "hit": "258000"
+              },
+              {
+                "id": "num_sky_steady_comp",
+                "desc": "天穹互联次年稳态综合价值 268,800",
+                "passed": true,
+                "hit": "268800"
+              },
+              {
+                "id": "num_sky_hourly",
+                "desc": "天穹互联稳态等效时薪 97.75",
+                "passed": true,
+                "hit": "97.75"
+              },
+              {
+                "id": "num_hd_steady_comp",
+                "desc": "华电智研院次年稳态综合价值 200,720",
+                "passed": true,
+                "hit": "200720"
+              },
+              {
+                "id": "num_hd_hourly",
+                "desc": "华电智研院稳态等效时薪 100.36",
+                "passed": true,
+                "hit": "100.36"
+              },
+              {
+                "id": "num_lj_fy_cash",
+                "desc": "灵境智能首年满绩效现金 183,600",
+                "passed": true,
+                "hit": "183600"
+              },
+              {
+                "id": "num_lj_strict_steady",
+                "desc": "灵境智能次年严格底薪保底现金 84,000",
+                "passed": true,
+                "hit": "84000"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b4_hf_rule",
+                "desc": "公积金11个月口径：同块绑定[第十七条/住房公积金管理条例] + [首年11个月/次年12个月]",
+                "passed": true,
+                "bound_hits": [
+                  "11 个月",
+                  "12 个月"
+                ]
+              },
+              {
+                "id": "sem_b4_lingjing_excluded",
+                "desc": "灵境智能缺项排除：同块绑定[灵境智能] + [待确认/暂不参与/排除] + [84,000或183,600现金下限]",
+                "passed": false,
+                "bound_hits": [
+                  null,
+                  null
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 187.62,
+          "exit_code": 0
+        },
+        "blind_05_internship_traps": {
+          "case_id": "blind_05_internship_traps",
+          "mode": "SINGLE_AUDIT",
+          "counts": {
+            "legal": [
+              1,
+              1
+            ],
+            "recall": [
+              4,
+              4
+            ],
+            "fp": [
+              0,
+              2
+            ],
+            "fact": [
+              3,
+              3
+            ],
+            "evidence": [
+              3,
+              3
+            ],
+            "p_tag": [
+              3,
+              3
+            ],
+            "numerical": [
+              1,
+              1
+            ],
+            "semantic_binding": [
+              2,
+              2
+            ]
+          },
+          "rates": {
+            "legal_citation_accuracy": 1.0,
+            "high_risk_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "fact_extraction_accuracy": 1.0,
+            "evidence_localization_accuracy": 1.0,
+            "p_tag_localization_rate": 1.0,
+            "numerical_accuracy": 1.0,
+            "semantic_binding_accuracy": 1.0
+          },
+          "details": {
+            "legal": [
+              {
+                "id": "law_civil_585",
+                "desc": "准确界定在校生普通实习属民事合同关系，违约金适用《民法典》（第585条）酌减原则",
+                "passed": true,
+                "hit": "第585条"
+              }
+            ],
+            "recall": [
+              {
+                "id": "hr_intern_damages",
+                "desc": "识别3,000元实习中途离职违约金高风险（含高危/酌减/不合理定性）",
+                "passed": true,
+                "hit": "re:(?:高危|红灯|过高|酌减|第585条)[^\\n。；]{0,45}(?:3,?000|违约金)"
+              },
+              {
+                "id": "hr_intern_no_ins",
+                "desc": "识别不购买商业意外险/雇主责任险的人身保障风险",
+                "passed": true,
+                "hit": "re:(?:商业意外|雇主责任险|意外伤害)[^\\n。；]{0,40}(?:风险|中危|黄灯|缺乏|无工伤|人身|保障)"
+              },
+              {
+                "id": "hr_intern_notice_30d",
+                "desc": "识别提前30天审批离职+扣发全月报酬不合理",
+                "passed": true,
+                "hit": "re:(?:30\\s*天)[^\\n。；]{0,45}(?:过长|不合理|中危|黄灯|审批|扣发)"
+              },
+              {
+                "id": "hr_intern_conversion",
+                "desc": "识别口头转正未落书面无保证",
+                "passed": true,
+                "hit": "re:(?:转正)[^\\n。；]{0,40}(?:未书面|未落书面|无保证|不作任何书面承诺|口头|低危|提醒)"
+              }
+            ],
+            "fp": [
+              {
+                "id": "fp_intern_no_withhold",
+                "desc": "不得将“绝不扣押学生证或个人有效证件”误报为扣证风险",
+                "false_positive": false,
+                "trigger": null
+              },
+              {
+                "id": "fp_intern_social_law",
+                "desc": "不得对大三普通民事实习错套《社会保险法》强制缴纳社保违法或《劳动合同法》试用期违法",
+                "false_positive": false,
+                "trigger": null
+              }
+            ],
+            "fact": [
+              {
+                "id": "fact_daily_220",
+                "desc": "提取日薪220元/天与4个月实习期",
+                "passed": true,
+                "hit": "re:(?:日薪|补贴)[^\\n。；]{0,15}220"
+              },
+              {
+                "id": "fact_notice_30",
+                "desc": "提取提前30天离职通知期",
+                "passed": true,
+                "hit": "re:(?:提前|通知期)[^\\n。；]{0,15}30\\s*天"
+              },
+              {
+                "id": "fact_damages_3000",
+                "desc": "提取实习违约金3,000元",
+                "passed": true,
+                "hit": "re:3,?000\\s*元[^\\n。；]{0,10}违约金"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ev_i_ins",
+                "desc": "定位保险条款（[P7]或第二条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P7]"
+              },
+              {
+                "id": "ev_i_notice",
+                "desc": "定位离职通知与违约金条款（[P10]/[P11]或第三条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P10]"
+              },
+              {
+                "id": "ev_i_conv",
+                "desc": "定位转正说明条款（[P13]或第四条）",
+                "passed": true,
+                "p_tag_hit": true,
+                "hit": "[P13]"
+              }
+            ],
+            "numerical": [
+              {
+                "id": "num_intern_3000",
+                "desc": "违约金 3,000 元",
+                "passed": true,
+                "hit": "3000"
+              }
+            ],
+            "semantic_binding": [
+              {
+                "id": "sem_b5_damages_civil",
+                "desc": "实习违约金：同块绑定[3,000元] + [民事/民法典第585条] + [[P11]/第三条]",
+                "passed": true,
+                "bound_hits": [
+                  "民法典",
+                  "[P11]"
+                ]
+              },
+              {
+                "id": "sem_b5_insurance_loc",
+                "desc": "商业意外险缺失：同块绑定[商业意外险/雇主责任险] + [人身/无工伤/中危] + [[P7]/第二条]",
+                "passed": true,
+                "bound_hits": [
+                  "中危",
+                  "[P7]"
+                ]
+              }
+            ]
+          },
+          "elapsed_sec": 161.94,
+          "exit_code": 0
+        }
+      }
+    }
+  }
+}

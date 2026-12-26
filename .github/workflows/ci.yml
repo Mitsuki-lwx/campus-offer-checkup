@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests-stdlib:
+    name: Zero-Dep Stdlib Tests (${{ matrix.os }} / Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run 181 unit tests with zero third-party packages
+        env:
+          PYTHONUTF8: "1"
+        run: python -B -m unittest evals/test_scripts.py -v
+
+  security-and-package-gate:
+    name: Security, Hygiene & 10-File Package Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install optional PDF dep and security scanners
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt bandit pip-audit
+      - name: Run unit tests with pypdf enabled
+        env:
+          PYTHONUTF8: "1"
+        run: python -B -m unittest evals/test_scripts.py -v
+      - name: Static security scan (Bandit)
+        run: bandit -r scripts/ -ll
+      - name: Dependency vulnerability audit (pip-audit)
+        run: pip-audit -r requirements.txt
+      - name: Verify pure LF, line budget, and clean 10-file zip assembly
+        run: |
+          python -B - <<'PY'
+          import pathlib, zipfile
+
+          root = pathlib.Path(".")
+          runtime_files = [
+              "SKILL.md",
+              "LICENSE",
+              "requirements.txt",
+              "references/doc_schema.json",
+              "references/labor_law_campus.md",
+              "references/tripartite_traps.md",
+              "scripts/schema_validator.py",
+              "scripts/extract_text.py",
+              "scripts/audit_rules.py",
+              "scripts/compare_offers.py",
+          ]
+
+          for rel in runtime_files:
+              p = root / rel
+              assert p.is_file(), f"Missing runtime file: {rel}"
+              raw = p.read_bytes()
+              assert b"\r\n" not in raw, f"CRLF found in {rel}"
+              assert not raw.startswith(b"\xef\xbb\xbf"), f"UTF-8 BOM found in {rel}"
+
+          skill_lines = (root / "SKILL.md").read_text(encoding="utf-8").splitlines()
+          assert len(skill_lines) <= 99, f"SKILL.md exceeds 99 lines: {len(skill_lines)}"
+
+          out_zip = pathlib.Path("/tmp/campus-offer-checkup-ci-check.zip")
+          with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+              for rel in runtime_files:
+                  zf.write(root / rel, arcname=f"campus-offer-checkup/{rel}")
+
+          with zipfile.ZipFile(out_zip, "r") as zf:
+              names = zf.namelist()
+              assert len(names) == 10, f"Expected 10 files, got {len(names)}: {names}"
+              assert all("__pycache__" not in n and not n.endswith(".pyc") for n in names)
+              assert zf.testzip() is None
+
+          print(f"OK: {len(runtime_files)} clean runtime files verified; SKILL.md={len(skill_lines)} lines")
+          PY

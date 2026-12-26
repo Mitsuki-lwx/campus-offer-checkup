@@ -1,0 +1,76 @@
+name: Release Skill Package
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v2.10.5)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build & Publish Clean 10-File Skill ZIP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run full unit test suite before packaging
+        env:
+          PYTHONUTF8: "1"
+        run: python -B -m unittest evals/test_scripts.py -v
+      - name: Build deterministic 10-file campus-offer-checkup.zip and SHA256SUMS
+        run: |
+          python -B - <<'PY'
+          import hashlib, pathlib, zipfile
+
+          root = pathlib.Path(".")
+          dist = root / "dist"
+          dist.mkdir(exist_ok=True)
+
+          runtime_files = [
+              "SKILL.md",
+              "LICENSE",
+              "requirements.txt",
+              "references/doc_schema.json",
+              "references/labor_law_campus.md",
+              "references/tripartite_traps.md",
+              "scripts/schema_validator.py",
+              "scripts/extract_text.py",
+              "scripts/audit_rules.py",
+              "scripts/compare_offers.py",
+          ]
+
+          zip_path = dist / "campus-offer-checkup.zip"
+          with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+              for rel in runtime_files:
+                  raw = (root / rel).read_bytes()
+                  assert b"\r\n" not in raw, f"CRLF found in {rel}"
+                  assert not raw.startswith(b"\xef\xbb\xbf"), f"UTF-8 BOM found in {rel}"
+                  info = zipfile.ZipInfo(f"campus-offer-checkup/{rel}", date_time=(2026, 12, 26, 0, 0, 0))
+                  info.compress_type = zipfile.ZIP_DEFLATED
+                  info.external_attr = 0o100644 << 16
+                  zf.writestr(info, raw)
+
+          digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
+          (dist / "SHA256SUMS.txt").write_text(f"{digest}  campus-offer-checkup.zip\n", encoding="utf-8")
+          print(f"Built {zip_path} ({zip_path.stat().st_size} bytes) sha256={digest}")
+          PY
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: "campus-offer-checkup ${{ inputs.tag || github.ref_name }}"
+          generate_release_notes: true
+          files: |
+            dist/campus-offer-checkup.zip
+            dist/SHA256SUMS.txt

@@ -1,0 +1,134 @@
+{
+  "$schema_version": "2.10",
+  "description": "应届生校招签约文件（Offer / 三方及补充协议 / 劳动合同 / 实习协议 / HR口头承诺）统一结构化抽取契约",
+  "extraction_rules": [
+    "未在原文中明确提及的字段必须填 null，严禁猜测、补全或擅自填 0。",
+    "住房公积金年度字段 housing_fund_policy_year 仅在能从合同日期、缴存期间或官方通知明确确认年度时填写；2026 表示 2026-07-01 至 2027-06-30，无法确认时填 null。",
+    "所有金额统一换算为人民币元（数值类型，如 12000，禁止带'元'/'k'/'万'字符串）。",
+    "所有比例字段统一使用 0~1 之间的小数（如 80% 填 0.8，公积金 12% 填 0.12，禁止填 80 或 12）。",
+    "guaranteed_months 仅统计白纸黑字保底发放的月数（通常为 12；仅当明确写入固定13/14薪且无绩效条件时 >12）；target_bonus_months 仅统计额外浮动目标年终奖月数，切勿重复计入 guaranteed_months。",
+    "若原文拆分了基本工资与月度绩效工资（如基本工资5000+绩效10000），请填 base_monthly_salary=15000、fixed_base_monthly_salary=5000、performance_monthly_salary=10000；若未拆分，fixed_base_monthly_salary 可等于 base_monthly_salary 或填 null。",
+    "三方补充协议归类为 doc_type='tripartite'；HR 微信/电话/口头补充承诺单独抽为 doc_type='hr_promise'。",
+    "evidence 对象中须为已抽取的关键事实提供原文段落编号与精简摘录（如 '[P4] 合同期限3年，试用期6个月'）。"
+  ],
+  "fields": {
+    "doc_type": {
+      "type": "enum",
+      "required": true,
+      "values": ["offer", "tripartite", "labor_contract", "internship", "hr_promise"],
+      "desc": "文档类型（三方就业协议及补充协议均填 tripartite）"
+    },
+    "company_name": { "type": "string | null", "desc": "用人单位/公司全称或简称" },
+    "role": { "type": "string | null", "desc": "录用/签约岗位名称" },
+    "city": { "type": "string | null", "desc": "工作城市" },
+    "housing_fund_policy_year": { "type": "integer | null", "desc": "公积金缴存年度起始年份，如 2026 表示 2026-07-01 至 2027-06-30；必须能从合同/缴存期间/官方通知明确确认，否则填 null" },
+
+    "contract_term_type": {
+      "type": "enum | null",
+      "values": ["fixed", "open_ended", "task_based", "probation_only"],
+      "desc": "合同期限类型：fixed=固定期限，open_ended=无固定期限，task_based=以完成一定工作任务为期限，probation_only=仅签试用期合同"
+    },
+    "contract_term_months": { "type": "number | null", "desc": "固定期限合同总月数（如 3 年填 36；无固定期限/未提及填 null）" },
+    "probation_months": { "type": "number | null", "desc": "约定试用期月数（无试用期填 0；未提及填 null）" },
+
+    "base_monthly_salary": { "type": "number | null", "desc": "转正后名义税前月薪总额（元，不含餐补/房补等月度津贴）" },
+    "fixed_base_monthly_salary": { "type": "number | null", "desc": "月薪中的固定基本工资部分（元，用于识别底薪+绩效拆分风险及核算严格书面底薪保底收入）" },
+    "performance_monthly_salary": { "type": "number | null", "desc": "月薪中的月度绩效/浮动工资部分（元）" },
+    "performance_guaranteed_floor": { "type": "number | null", "desc": "月度绩效工资中白纸黑字书面保底的最低发放金额（元/月；无书面保底或未提及填 null）" },
+    "probation_monthly_salary": { "type": "number | null", "desc": "试用期税前月薪金额（元）" },
+    "probation_salary_ratio": { "type": "number | null", "desc": "试用期工资占转正工资比例（0~1 小数，如 0.8 表示 80%）" },
+
+    "guaranteed_months": { "type": "number | null", "desc": "书面明确保底发放的年发薪月数（通常为 12，切勿把浮动年终奖算入）" },
+    "target_bonus_months": { "type": "number | null", "desc": "额外目标浮动年终奖月数（不含在 guaranteed_months 内；若写 0-2 个月可取中值或说明目标值，若无年终奖填 0）" },
+    "bonus_written_guaranteed": { "type": "boolean | null", "desc": "超过 12 薪的额外月薪/年终奖中是否存在书面无条件保底发放部分（若 guaranteed_months > 12 即含固定 13/14 薪，即使另有额外浮动年终也应填 true；仅当全部超 12 薪部分均为浮动不保底时填 false）" },
+    "sign_on_bonus": { "type": "number | null", "desc": "一次性签字费/安家费（元，无则填 0，未提及填 null）" },
+    "monthly_allowances": { "type": "number | null", "desc": "固定月度现金补贴合计（房补+餐补+交通补，元/月；未提及填 null）" },
+
+    "housing_fund_base": { "type": "number | null", "desc": "公积金月缴存基数（元；若写按全额月薪缴存可填等于 base_monthly_salary，未提及填 null）" },
+    "housing_fund_rate": { "type": "number | null", "desc": "公积金单位单边缴存比例（0~1 小数，如 12% 填 0.12，5% 填 0.05；单位与个人同比例时仅填此项）" },
+    "housing_fund_employee_rate": { "type": "number | null", "desc": "可选：公积金个人缴存比例（0~1 小数；仅当政策或合同约定个人比例不同于单位比例时填写，如深圳允许个人高于单位；同比例或未提及填 null）" },
+    "weekly_work_hours_est": { "type": "number | null", "desc": "每周估算实际工作时长（小时，如标准双休 40，大小周 45~48，996 约 60；未提及填 null）" },
+
+    "liquidated_damages_amount": { "type": "number | null", "desc": "合同约定的违约金/违约金性质金额（元；明确无违约金填 0，未提及填 null）。不得把欠付工资、拟扣工资、法定经济补偿、实际损失赔偿或费用报销金额填入此字段；实际损失赔偿应另记原文与触发条件，避免与违约金混算。" },
+    "damages_reason_type": {
+      "type": "enum | null",
+      "values": ["general_resignation", "training", "non_compete", "hukou", "tripartite_breach", "other"],
+      "desc": "违约金触发事由：general_resignation=普通离职/未干满期限，training=专项技术培训服务期，non_compete=违反竞业限制，hukou=落户指标绑定，tripartite_breach=三方签约后入职前解约，other=其他"
+    },
+    "liquidated_damages_conditions": { "type": "string | null", "desc": "违约金触发条件原文精简描述" },
+    "grad_school_civil_service_waiver": {
+      "type": "enum | null",
+      "values": ["free", "conditional", "none"],
+      "desc": "升学（考研/保研/留学）或考公/考编解约免责条款：free=明确免违约金，conditional=附条件免责或减免，none=明确不免责/同样赔违约金，null=未提及"
+    },
+
+    "non_compete_clause": {
+      "type": "object | null",
+      "desc": "竞业限制条款（未提及可填 null 或 exists=false）",
+      "properties": {
+        "exists": "boolean | null",
+        "months": "number | null (竞业期限月数)",
+        "has_monthly_compensation": "boolean | null (false=明确无补偿或称已含在工资中；null=未提及补偿标准)",
+        "compensation_ratio": "number | null (月补偿占离职前平均工资比例，0~1 小数)",
+        "has_confidential_access": "boolean | null (岗位是否实际知悉/接触商业秘密及与知识产权相关的保密事项；未写明必须填 null 表示待核实，严禁默认普通应届生为 false)",
+        "scope_unreasonably_broad": "boolean | null (竞业范围、地域或期限是否明显超出岗位实际接触保密事项的合理比例；未写明填 null)"
+      }
+    },
+
+    "internship_terms": {
+      "type": "object | null",
+      "desc": "仅 doc_type='internship' 时填写（其他类型可省略或填 null）",
+      "properties": {
+        "daily_salary": "number | null (日薪，元/天)",
+        "has_commercial_insurance": "boolean | null (是否购买商业意外险/雇主责任险)",
+        "conversion_written": "boolean | null (实习转正条件/薪资是否明确落书面)",
+        "notice_days": "integer | null (实习生提前离职通知天数)"
+      }
+    },
+
+    "evidence": {
+      "type": "object",
+      "desc": "键为维度名（如 probation/salary/damages/non_compete/housing_fund），值为带 [P#] 段落编号的原文摘录字符串"
+    }
+  },
+  "example": {
+    "doc_type": "labor_contract",
+    "company_name": "星辰科技有限公司",
+    "role": "Java 后端开发工程师",
+    "city": "深圳",
+    "contract_term_type": "fixed",
+    "contract_term_months": 36,
+    "probation_months": 6,
+    "base_monthly_salary": 15000,
+    "fixed_base_monthly_salary": 5000,
+    "performance_monthly_salary": 10000,
+    "probation_monthly_salary": 12000,
+    "probation_salary_ratio": 0.8,
+    "guaranteed_months": 12,
+    "target_bonus_months": 3,
+    "bonus_written_guaranteed": false,
+    "sign_on_bonus": null,
+    "monthly_allowances": null,
+    "housing_fund_base": 5000,
+    "housing_fund_rate": 0.05,
+    "weekly_work_hours_est": null,
+    "liquidated_damages_amount": 5000,
+    "damages_reason_type": "general_resignation",
+    "liquidated_damages_conditions": "入职后不满两年主动离职需支付5000元违约金",
+    "grad_school_civil_service_waiver": null,
+    "non_compete_clause": {
+      "exists": true,
+      "months": 24,
+      "has_monthly_compensation": false,
+      "compensation_ratio": null,
+      "has_confidential_access": null,
+      "scope_unreasonably_broad": null
+    },
+    "internship_terms": null,
+    "evidence": {
+      "probation": "[P3] 合同期限3年，试用期6个月，试用期工资按转正工资80%发放。",
+      "salary": "[P5] 月薪15000元，其中基本工资5000元、绩效工资10000元。",
+      "damages": "[P9] 乙方入职不满两年主动离职须向甲方支付违约金5000元。"
+    }
+  }
+}

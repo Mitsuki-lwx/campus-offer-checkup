@@ -1,0 +1,66 @@
+{
+  "manifest_version": "1.0",
+  "skill_name": "campus-offer-checkup",
+  "skill_version": "2.10.3",
+  "frozen_at_utc": "2026-12-24 06:13:16 UTC",
+  "runtime_file_count": 10,
+  "runtime_bundle_sha256": "f637ba3f5c4b0e84cd9b273228365c8f388942422e43a150d37696de1acd99b0",
+  "runtime_files": {
+    "SKILL.md": {
+      "bytes": 12785,
+      "sha256": "57f8aab7fbe970baf7a25ef845a7b65346c9f457d56d552388bc2d17af4ab9ed"
+    },
+    "LICENSE": {
+      "bytes": 1088,
+      "sha256": "4a83623db9669fd1ee3b409751afd5d5144b174e1b450294cfbd40c9722424a0"
+    },
+    "requirements.txt": {
+      "bytes": 299,
+      "sha256": "8873b1f26f44b040fae39b6214398d9bc97ef0c5d27b6d8804eacb63c3564763"
+    },
+    "references/doc_schema.json": {
+      "bytes": 9358,
+      "sha256": "a488998401e546f372a5af19842ea5fd50fa91039adc17a01a07b95d5c773df7"
+    },
+    "references/labor_law_campus.md": {
+      "bytes": 16260,
+      "sha256": "5e9d1938c64e543cffe037b3c82bfe0904ff6334b574e976d5b8ccb20fcc55f0"
+    },
+    "references/tripartite_traps.md": {
+      "bytes": 9807,
+      "sha256": "5d788b7b292f28d158a777fbc16b53128b1af1abf6f495ac6bad0ea2cdbd5750"
+    },
+    "scripts/schema_validator.py": {
+      "bytes": 21169,
+      "sha256": "c8439da1d1255c1b5a09d552a0e3e2bf1214fcb95eed13fd24048e3c5edc910f"
+    },
+    "scripts/extract_text.py": {
+      "bytes": 25409,
+      "sha256": "97a2f4ebcb02c2f8d503a264b93243e11a82a20d0b3a66cb05914b41fa0745b2"
+    },
+    "scripts/audit_rules.py": {
+      "bytes": 117695,
+      "sha256": "56f957605f583a051faefbe50b3faa7befb72f5fc0bb81ebd16c42013daa48ee"
+    },
+    "scripts/compare_offers.py": {
+      "bytes": 96072,
+      "sha256": "9af9aa0e073d6f15aabc56183d65922ab358b3c8d2031225d9da3e12decad0bd"
+    }
+  },
+  "hosts_and_models": [
+    {
+      "model_key": "claude_deepseek",
+      "host": "claude",
+      "host_cli_version": "2.1.217 (Claude Code)",
+      "model_id": "codearts/deepseek-v4.1-flash-1017[1m]",
+      "display_label": "Claude Code × DeepSeek V4.1 Flash"
+    },
+    {
+      "model_key": "opencode_qwen",
+      "host": "opencode",
+      "host_cli_version": "1.18.32",
+      "model_id": "alibaba-cn/qwen3.8-flash",
+      "display_label": "OpenCode × Qwen 3.8 Flash"
+    }
+  ]
+}

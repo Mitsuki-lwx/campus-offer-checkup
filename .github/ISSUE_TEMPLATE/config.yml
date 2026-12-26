@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 查看项目文档与快速安装
+    url: https://github.com/Mitsuki-lwx/campus-offer-checkup#readme
+    about: 安装方式、四类工作模式与实测演示集
+  - name: 隐私与安全政策
+    url: https://github.com/Mitsuki-lwx/campus-offer-checkup/blob/main/SECURITY.md
+    about: 提交任何合同片段前请务必先完成脱敏

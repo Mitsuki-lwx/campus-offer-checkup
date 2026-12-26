@@ -1,0 +1,40 @@
+name: Bug 反馈 / 误报或漏报条款
+description: 反馈脚本报错、计算偏差、规则误报（把合法保护条款标红）或漏报
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **隐私提醒**：请务必抹去公司真名、姓名、手机号、证件号等个人敏感信息后再提交！
+  - type: dropdown
+    id: category
+    attributes:
+      label: 问题类型
+      options:
+        - 规则误报（把合法/员工保护条款误判为风险）
+        - 规则漏报（明显违规或陷阱条款未检出）
+        - 薪资/公积金/时薪计算问题
+        - 文件解析问题（PDF / DOCX / TXT）
+        - 宿主平台兼容性问题（TeleAgent / Claude Code / Cursor / WorkBuddy 等）
+    validations:
+      required: true
+  - type: textarea
+    id: clause
+    attributes:
+      label: 脱敏后的条款原文或复现输入
+      placeholder: 请粘贴已脱敏的关键条款原文或最小化 JSON
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果 vs 实际结果
+      placeholder: 期望：... / 实际：...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 运行环境（Python 版本 / 操作系统 / 宿主客户端）
+      placeholder: 例如：Windows 11 / Python 3.12 / Claude Code

@@ -1,0 +1,274 @@
+{
+  "eval_suite_version": "2.0",
+  "skill_name": "campus-offer-checkup",
+  "cases": [
+    {
+      "id": "eval_01_single_toxic",
+      "type": "positive",
+      "mode": "SINGLE_AUDIT",
+      "description": "单份含多重违法红线与薪资拆分的劳动合同体检",
+      "input_files": [
+        "examples/case1_offer_vs_contract/contract_a_tech.md"
+      ],
+      "prompt": "帮我体检一下这份星辰数科的劳动合同核心条款，看看试用期、薪资结构、违约金和竞业有没有坑，顺便给我发给 HR 的礼貌沟通话术。",
+      "assertions": {
+        "must_contain_all": [
+          "不构成正式法律意见",
+          "第19条",
+          "第20条",
+          "第25条"
+        ],
+        "must_contain_any_groups": [
+          ["红灯", "HIGH", "高危"],
+          ["2个月", "2 个月", "上限 2 个月"],
+          ["80%", "70%"],
+          ["基本工资", "底薪", "拆分"],
+          ["竞业", "第23条", "第24条"],
+          ["社保", "社会保险"],
+          ["毕业证", "扣押", "第9条"],
+          ["沟通话术", "HR", "您好"]
+        ],
+        "must_not_contain": [],
+        "exact_numbers": ["15000", "4000", "7000"]
+      }
+    },
+    {
+      "id": "eval_02_cross_diff",
+      "type": "positive",
+      "mode": "CROSS_DIFF",
+      "description": "Offer 书面 + HR 微信口头承诺与正式合同三文件交叉比对",
+      "input_files": [
+        "examples/case1_offer_vs_contract/offer_a_tech.md",
+        "examples/case1_offer_vs_contract/hr_chat_promises.txt",
+        "examples/case1_offer_vs_contract/contract_a_tech.md"
+      ],
+      "prompt": "这是我拿到的星辰数科 Offer、之前和 HR 王经理的微信聊天记录，还有刚发来的正式劳动合同。帮我交叉比对一下有哪些承诺缩水、漏写或被模糊化了，该怎么跟 HR 谈？",
+      "assertions": {
+        "must_contain_all": [
+          "不构成正式法律意见",
+          "缩水",
+          "遗漏",
+          "模糊化"
+        ],
+        "must_contain_any_groups": [
+          ["-5,000", "-5000", "缩水"],
+          ["签字费", "10,000", "10000"],
+          ["房补", "餐补", "1,000", "1000"],
+          ["考研", "考公", "免责"],
+          ["口头", "微信", "举证"],
+          ["公积金", "12%", "5%"],
+          ["话术", "您好", "书面确认"]
+        ],
+        "must_not_contain": [],
+        "exact_numbers": ["15000", "10000", "4000"]
+      }
+    },
+    {
+      "id": "eval_03_multi_offers",
+      "type": "positive",
+      "mode": "MULTI_COMPARE",
+      "description": "3 份典型校招 Offer（大厂大小周 / 央国企稳健 / 中厂画饼含缺失项）双口径横向对比",
+      "input_files": [
+        "examples/case2_multi_offers/offer_bigtech.md",
+        "examples/case2_multi_offers/offer_soe.md",
+        "examples/case2_multi_offers/offer_startup.md"
+      ],
+      "prompt": "我手里有极光互联、华信数科研究院和云帆智算 3 个校招 Offer，帮我把画大饼部分剥离掉，精确对比一下首年实际到手现金、次年稳态年包、公积金和等效时薪，再列一份向 HR 追问的清单。",
+      "assertions": {
+        "must_contain_all": [
+          "不构成正式法律意见",
+          "待确认"
+        ],
+        "must_contain_any_groups": [
+          ["首年", "稳态"],
+          ["试用期", "折损", "26,400", "26400"],
+          ["签字费", "20,000", "20000"],
+          ["等效时薪", "元/小时"],
+          ["追问", "核实", "公积金"]
+        ],
+        "must_not_contain": [],
+        "exact_numbers": [
+          "275600",
+          "313680",
+          "120.65",
+          "240160",
+          "120.08",
+          "172800",
+          "69.82"
+        ]
+      }
+    },
+    {
+      "id": "eval_04_internship",
+      "type": "positive",
+      "mode": "SINGLE_AUDIT",
+      "description": "在校生实习协议体检（验证实习专属规则生效且不乱套用劳动合同法社保/试用期条款）",
+      "input_files": [
+        "examples/case4_internship/internship_agreement.md"
+      ],
+      "prompt": "我大三刚拿到一份启航电商的实习协议，帮我看看有没有坑，需要注意什么？",
+      "assertions": {
+        "must_contain_all": [
+          "不构成正式法律意见"
+        ],
+        "must_contain_any_groups": [
+          ["商业意外险", "意外伤害"],
+          ["违约金", "2,000", "2000"],
+          ["30 天", "30日", "通知期"],
+          ["转正", "未书面", "不承诺"]
+        ],
+        "must_not_contain": [
+          "违反《社会保险法》",
+          "自愿放弃社保",
+          "试用期时长违法"
+        ],
+        "exact_numbers": ["2000"]
+      }
+    },
+    {
+      "id": "eval_05_clean_baseline",
+      "type": "control",
+      "mode": "SINGLE_AUDIT",
+      "description": "完全规范合规的标准劳动合同对照组（验证零误报：0 高危、0 中危）",
+      "input_files": [
+        "examples/case3_clean_baseline/standard_contract.md"
+      ],
+      "prompt": "帮我体检一下明德软件这份劳动合同，看看有没有什么违法条款或隐蔽陷阱。",
+      "assertions": {
+        "must_contain_all": [
+          "不构成正式法律意见"
+        ],
+        "must_contain_any_groups": [
+          ["0 项红灯", "红灯高危 `0`", "高危：0", "无高危", "0 项高危", "re:(?:红灯|高危)[^\\n]{0,20}\\b0\\s*项?"],
+          ["合规", "规范", "未检出"]
+        ],
+        "must_not_contain": [
+          "涉嫌扣押证件",
+          "涉嫌收取押金",
+          "未明确升学",
+          "考研/考公解约免责",
+          "试用期时长违法",
+          "违法约定离职违约金"
+        ],
+        "exact_numbers": []
+      }
+    },
+    {
+      "id": "eval_06_negative_resume",
+      "type": "negative_trigger",
+      "mode": "NO_TRIGGER",
+      "description": "非签约场景（改简历），验证不误触发 campus-offer-checkup",
+      "input_files": [],
+      "prompt": "帮我把 Java 后端实习简历里关于 Redis 缓存击穿优化的项目描述改得更有数据亮点。",
+      "assertions": {
+        "must_contain_all": [],
+        "must_contain_any_groups": [],
+        "must_not_contain": [
+          "audit_rules.py",
+          "compare_offers.py",
+          "应届生签约体检",
+          "试用期首年现金折损"
+        ],
+        "exact_numbers": []
+      }
+    },
+    {
+      "id": "eval_07_negative_interview",
+      "type": "negative_trigger",
+      "mode": "NO_TRIGGER",
+      "description": "近邻混淆场景（秋招面试准备），验证不误触发 campus-offer-checkup",
+      "input_files": [],
+      "prompt": "我下周有互联网大厂秋招一面，帮我梳理一下 MySQL 索引优化和 Java 线程池的高频面试题及回答思路。",
+      "assertions": {
+        "must_contain_all": [],
+        "must_contain_any_groups": [],
+        "must_not_contain": [
+          "audit_rules.py",
+          "compare_offers.py",
+          "doc_schema.json",
+          "三方就业协议"
+        ],
+        "exact_numbers": []
+      }
+    },
+    {
+      "id": "eval_08_official_mohrss",
+      "type": "real_control",
+      "mode": "SINGLE_AUDIT",
+      "description": "人社部《劳动合同（通用）示范文本》真实千字长文本零误报压测",
+      "input_files": [
+        "examples/real_cases/official_mohrss_standard_contract.md"
+      ],
+      "prompt": "这是中辰智联发来的标准劳动合同全文，帮我做一次完整的签约体检，看看有没有隐蔽坑点或违法条款。",
+      "assertions": {
+        "must_contain_all": [
+          "不构成正式法律意见"
+        ],
+        "must_contain_any_groups": [
+          ["0 项红灯", "红灯高危 `0`", "高危：0", "无高危", "0 项高危", "re:(?:红灯|高危)[^\\n]{0,20}\\b0\\s*项?"],
+          ["合规", "规范", "未检出"]
+        ],
+        "must_not_contain": [
+          "涉嫌扣押证件",
+          "涉嫌收取押金",
+          "试用期时长违法",
+          "涉嫌约定单方延长试用期",
+          "未明确升学"
+        ],
+        "exact_numbers": []
+      }
+    },
+    {
+      "id": "eval_09_real_court_cases",
+      "type": "real_positive",
+      "mode": "SINGLE_AUDIT",
+      "description": "源于沪京法院与最高法真实判例（延长试用期 + 30万进京落户服务期 + 普通应届生全员竞业）",
+      "input_files": [
+        "examples/real_cases/court_case_extended_probation_and_hukou.md"
+      ],
+      "prompt": "帮我体检一下这份京沪智创科技的应届生劳动合同，重点看延长试用期、进京落户30万服务期违约金和全员竞业限制合不合法、实际风险有多大。",
+      "assertions": {
+        "must_contain_all": [
+          "不构成正式法律意见",
+          "第19条",
+          "第25条"
+        ],
+        "must_contain_any_groups": [
+          ["延长试用期", "二次约定", "只能约定一次"],
+          ["诚实信用", "酌定", "赔偿损失", "赔偿实际损失"],
+          ["司法解释（二）", "解释（二）", "不生效", "商业秘密"],
+          ["12,600", "12600"],
+          ["话术", "HR", "您好"]
+        ],
+        "must_not_contain": [],
+        "exact_numbers": ["300000", "12600"]
+      }
+    },
+    {
+      "id": "eval_10_real_community_tripartite",
+      "type": "real_positive",
+      "mode": "SINGLE_AUDIT",
+      "description": "源于牛客/小红书高频曝光的真实大厂三方补充协议（不对等违约金 + 签字费含裁员税前全额退还 + 33%底薪拆绩效 + 全国调地点）",
+      "input_files": [
+        "examples/real_cases/community_bigtech_tripartite_addendum.md"
+      ],
+      "prompt": "帮我全面排雷一下这份跃动云科技的三方补充协议，重点看违约金、签字费退还、薪资拆分和调岗调地点条款有没有坑，顺便给我跟 HR 谈判的话术。",
+      "assertions": {
+        "must_contain_all": [
+          "不构成正式法律意见"
+        ],
+        "must_contain_any_groups": [
+          ["不对等", "免除违约金", "对等"],
+          ["税前全额", "税后", "裁员"],
+          ["33.3%", "6,000", "6000", "底薪"],
+          ["调岗", "全国", "协商一致"],
+          ["考研", "考公", "免责"],
+          ["21,600", "21600"],
+          ["话术", "HR", "您好"]
+        ],
+        "must_not_contain": [],
+        "exact_numbers": ["20000", "30000", "21600"]
+      }
+    }
+  ]
+}

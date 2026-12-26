@@ -1,0 +1,3 @@
+# 文本解析可选依赖（仅 scripts/extract_text.py 解析 PDF 时需要；无此库时自动降级到 PyMuPDF/pdfplumber 或宿主原生能力）
+# Word (.docx) 解析、合规校验 (audit_rules.py) 与待遇核算 (compare_offers.py) 均 100% 纯 Python 3.9+ 标准库零依赖
+pypdf==7.4.2

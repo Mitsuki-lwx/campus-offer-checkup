@@ -1,0 +1,35 @@
+name: 反馈新型校招合同 / 三方协议坑点
+description: 分享你在秋招/春招中遇到的真实隐蔽条款（请先彻底脱敏）
+title: "[Trap Clause] "
+labels: ["enhancement", "legal-rule"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **隐私提醒**：请勿填写真实公司全称、个人姓名或任何可识别身份的编号！
+  - type: dropdown
+    id: doc_type
+    attributes:
+      label: 文件类型
+      options:
+        - Offer Letter
+        - 三方协议 / 补充协议
+        - 正式劳动合同
+        - 在校生实习协议
+        - HR 微信 / 口头承诺
+    validations:
+      required: true
+  - type: textarea
+    id: clause
+    attributes:
+      label: 脱敏后的争议条款原文
+      placeholder: 请尽量保留完整句子上下文
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 为什么这是个坑 / 实际后果
+      placeholder: 描述条款对毕业生的实际影响，以及你希望脚本如何提示
+    validations:
+      required: true
